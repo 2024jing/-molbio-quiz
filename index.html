@@ -30,6 +30,7 @@ a.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .ic{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px}
 .guide .ic{background:var(--teal-soft)}
 .quiz .ic{background:var(--blue-soft)}
+.book .ic{background:#f3e8ff}.book .t{color:#7c3aed}
 .t{font-size:20px;font-weight:700;margin:0}
 .guide .t{color:var(--teal)} .quiz .t{color:var(--blue)}
 .d{font-size:14px;color:var(--muted);margin:2px 0 0}
@@ -45,10 +46,15 @@ footer{font-size:12px;color:var(--muted);text-align:center;padding:0 16px 20px}
   <div class="en">Nutritional Molecular Biology</div>
 </div></header>
 <main><div class="wrap">
-  <p class="pick">要讀筆記還是練題目？</p>
+  <p class="pick">要讀筆記還是練題目？兩種導讀的老師講義內容相同，課本版另外補上老師沒教的第 2～4 章。</p>
+  <a class="card book" href="book/">
+    <span class="ic" aria-hidden="true">📚</span>
+    <span><p class="t">課本章節版導讀</p><p class="d">依曾哲明《分子生物學》12 章＋附錄排列</p></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
   <a class="card guide" href="guide/">
     <span class="ic" aria-hidden="true">📖</span>
-    <span><p class="t">逐講導讀</p><p class="d">第 1～10 講重點、圖解、易混淆整理</p></span>
+    <span><p class="t">老師講義版導讀</p><p class="d">依老師第 1～10 講的簡報順序</p></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
   <a class="card quiz" href="quiz/">
