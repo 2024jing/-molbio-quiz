@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 7 章 傳訊 RNA 的轉錄後修飾</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="7">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 7 章　傳訊 RNA 的轉錄後修飾</h1>
   <div class="en">Chapter 7 ・ 老師第 7 講 Post-transcriptional Processing of mRNA（講義 43 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（2 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -85,6 +86,7 @@
   </svg><figcaption>圖 7-2　5′ 帽的結構：7-甲基鳥苷以「頭對頭」的 5′–5′ 三磷酸鍵接在 mRNA 前端。</figcaption></figure>
   <div class="eg"><b class="t">帽子的功能：</b>保護 5′ 端不被外切酶分解、幫助出核、讓核糖體在轉譯時認得 mRNA 的開頭（第 8 章）。</div>
   <div class="exam"><b class="t">考點</b>真核 mRNA 帽子＝<b>7-甲基鳥嘌呤核苷三磷酸</b>；最靠近核糖的磷酸是 <b>α</b>；rRNA、tRNA <b>沒有</b> 5′ cap（但有鹼基甲基化等修飾）。</div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="7-1">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="113-1-3102-31"></div></div></div>
 </section>
 
 <!-- ============ 二 ============ -->
@@ -248,6 +250,7 @@
     <tr><td>選擇性剪接</td><td>alternative splicing</td><td>RNA 編輯</td><td>RNA editing</td></tr>
     <tr><td>內在引導序列</td><td>internal guide sequence (IGS)</td><td>非轉譯區</td><td>untranslated region (UTR)</td></tr>
   </table></div></details>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="7-6">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="112-2-3102-26"></div></div></div>
 </section>
 
 <section class="sec" id="s5">
@@ -293,9 +296,11 @@
   <div id="quiz"></div>
   <div class="score" id="score"></div>
 </section>
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（2 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 第 7 章導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 7 章導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 <script>
 const Q = [
  {q:"真核細胞 mRNA 的帽子結構是？",o:["7-甲基鳥嘌呤核苷三磷酸","7-甲基尿嘧啶核苷三磷酸","7-甲基腺嘌呤核苷三磷酸","7-甲基胞嘧啶核苷三磷酸"],a:0,
@@ -328,6 +333,9 @@ const Q = [
   e:"<b>選擇性剪接</b>讓一個基因做出多種蛋白質。"}
 ];
 </script>
+<script>var CH_NO="07",CH_TITLE="第 7 章",D=[{"id": "113-1-3102-31", "s": "7-1", "l": "113-1 第 31 題", "t": "mRNA 的轉錄後加工", "q": "關於真核細胞mRNA在後轉錄加工作用（post-transcriptional processing）的敘述，下列何者正確？", "o": ["前驅mRNA（precursor mRNA）需要加上一個5' 端帽（capping）", "移除外顯子（exon）與合併內含子（intron）之剪接作用（splicing）使前驅mRNA（precursor mRNA）轉變為成熟mRNA", "相同基因能有不同組合之內含子（intron）而形成不同之成熟mRNA", "透過RNA編輯作用（RNA editing）將mRNA轉變成rRNA（ribosomal RNA），送至核糖體（ribosome）"], "a": "A", "e": "前驅 mRNA 在 5′ 端加帽、3′ 端加 poly-A，再剪掉內含子。", "x": ["A ✓ 加 5′ 帽", "B ✕ 是移除內含子、接合外顯子", "C ✕ 不同組合的是外顯子（選擇性剪接）", "D ✕ RNA 編輯不會把 mRNA 變成 rRNA"], "w": "", "g": [["mRNA", "傳訊 RNA"], ["precursor mRNA", "前驅 mRNA"], ["RNA", "核糖核酸"], ["rRNA", "核糖體 RNA"], ["ribosomal RNA", "核糖體 RNA"]]}, {"id": "112-2-3102-26", "s": "7-6", "l": "112-2 第 26 題", "t": "mRNA 的穩定性", "q": "關於 mRNA 穩定性（mRNA stability）的敘述，下列何者正確？", "o": ["降解反應通常從 mRNA 的 5' 端往 3' 端進行", "一般而言，細菌 mRNA 的半衰期相較於真核生物者長", "mRNA 的降解速率通常較 mRNA 合成速率至少慢 1/10", "mRNA 分子上的二級結構可延緩被降解的速率"], "a": "D", "e": "mRNA 上的莖環等二級結構能保護它，延緩被分解。", "x": ["A ✕ 考選部不採", "B ✕ 細菌 mRNA 壽命比較短", "C ✕ 考選部不採", "D ✓ 二級結構延緩降解"], "w": "", "g": [["mRNA", "傳訊 RNA"]]}],SECN={"7-1": "5′ 端帽化作用", "7-6": "細胞質 RNA 的修飾與分解"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

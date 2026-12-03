@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜附錄 生物技術（老師附錄）</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="13">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>附錄　生物技術（老師附錄）</h1>
   <div class="en">Appendix ・ 老師第 10 講 Techniques in Molecular Biology（講義 57 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -514,7 +515,8 @@
 </section>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 附錄導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 附錄導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 <script>
 const Q = [
  {q:"PCR 三個步驟的正確順序是？",o:["延伸 → 黏合 → 變性","黏合 → 變性 → 延伸","變性 → 黏合 → 延伸","變性 → 延伸 → 黏合"],a:2,
@@ -555,6 +557,9 @@ const Q = [
   e:"大分子進不了膠珠孔洞、走最短的路 → <b>最先流出</b>。"}
 ];
 </script>
+<script>var CH_NO="13",CH_TITLE="附錄",D=[],SECN={};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

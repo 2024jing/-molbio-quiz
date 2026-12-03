@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 2 章 基因體的結構與特性</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="2">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 2 章　基因體的結構與特性</h1>
   <div class="en">Chapter 2 Structure and Features of Genomes ・ 老師講義未單獨教授（本章為補充）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（3 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -152,6 +153,7 @@
     <li>C 值矛盾：基因體大小 ≠ 複雜度（多的是重複序列、內含子）。</li>
     <li>HGP 1990–2003；個體差異 0.1%，主要是 SNP；SNP 影響營養需求。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="2-2">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="111-1-3102-35"></div><div class="q" data-id="112-1-3102-36"></div></div></div>
 </section>
 
 <!-- ============ 2-3 ============ -->
@@ -250,6 +252,7 @@
     <li>粒線體密碼：UGA＝Trp、AUA＝Met、AGA／AGG＝終止。</li>
     <li>粒線體多數蛋白由核基因編碼；質體可帶抗藥基因、作載體。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="2-4">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="115-1-3102-42"></div></div></div>
 </section>
 
 <section class="sec" id="s5">
@@ -294,8 +297,10 @@
   <div id="quiz"></div>
   <div class="score" id="score"></div>
 </section>
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（3 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
 <footer>分子生物學 課本章節版 第 2 章導讀｜本章老師未授課，內容依一般教科書整理（補充）；請以課本與老師上課內容為準</footer>
 <script>
 const Q = [
@@ -319,6 +324,9 @@ const Q = [
   e:"加工型偽基因由 mRNA 反轉錄而來，所以沒有內含子。"}
 ];
 </script>
+<script>var CH_NO="02",CH_TITLE="第 2 章",D=[{"id": "115-1-3102-42", "s": "2-4", "l": "115-1 第 42 題", "t": "細菌質體的特性", "q": "關於細菌質體（bacterial plasmid）的敘述，下列何者正確？", "o": ["由RNA所組成", "非環狀結構", "無法被複製", "具origin基因"], "a": "D", "e": "細菌質體是染色體以外的環狀雙股 DNA，帶有自己的複製起點（origin），可以獨立複製。", "x": ["A ✕ 由 DNA 組成", "B ✕ 是環狀", "C ✕ 可獨立複製", "D ✓ 有複製起點"], "w": "", "g": [["RNA", "核糖核酸"], ["origin", "複製起點"]]}, {"id": "111-1-3102-35", "s": "2-2", "l": "111-1 第 35 題", "t": "人類 DNA 的特性", "q": "下列關於人類 DNA 的敘述，何者正確？", "o": ["為一環狀雙股（circular double-helical）結構", "約有 1%之細胞中 DNA 位於粒線體（mitochondria）", "不到 10%基因組（genome）具有重複序列（repetitive sequences）", "DNA 之蛋白質譯碼（coding）區域不會出現外顯子（exon）介入序列（intervening sequences）"], "a": "B", "e": "粒線體有自己的 DNA，大約佔細胞 DNA 的 1%。", "x": ["A ✕ 人類核 DNA 是線狀；環狀的是細菌、粒線體", "B ✓ 約 1% 在粒線體", "C ✕ 重複序列約佔一半", "D ✕ 編碼區常被內含子（intron）隔開"], "w": "", "g": [["DNA", "去氧核糖核酸"]]}, {"id": "112-1-3102-36", "s": "2-2", "l": "112-1 第 36 題", "t": "基因與食物耐受", "q": "基因變異可能影響我們對食物的耐受度，下列敘述何者錯誤？", "o": ["乳糖酶（lactase, LCT）基因變異與乳製品耐受度有關", "醛脫氫酶（aldehyde dehydrogenase, ALDH）基因與醇脫氫酶（alcohol dehydrogenase, ADH）基因變異與咖啡因耐受度有關", "亞甲基四氫葉酸還原酶（methylene tetrahydrofolate reductase, MTHFR）基因變異與葉酸需要量有關", "人類白血球抗原（human leukocyte antigen, HLA）基因變異與麩質耐受度有關"], "a": "B", "e": "ADH、ALDH 基因和「酒精」耐受有關；咖啡因代謝和 CYP1A2 有關。", "x": ["A ✕ 正確：乳糖不耐", "B ✓ 錯誤：ADH、ALDH 管的是酒精", "C ✕ 正確：MTHFR 影響葉酸需要量", "D ✕ 正確：HLA 和乳糜瀉有關"], "w": "", "g": [["ALDH", "乙醛去氫酶"], ["ADH", "抗利尿激素"], ["MTHFR", "亞甲基四氫葉酸還原酶"], ["HLA", "人類白血球抗原"]]}],SECN={"2-2": "基因體", "2-4": "核外的基因體"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

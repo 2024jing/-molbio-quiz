@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 10 章 DNA 複製</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="10">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 10 章　DNA 複製</h1>
   <div class="en">Chapter 10 ・ 老師第 2 講 DNA Replication（講義 56 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（3 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -162,6 +163,7 @@
     <li>只能 5′→3′；領先股連續，遲緩股岡崎片段。</li>
     <li>需要 RNA 引子提供 3′–OH；引子酶合成。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="10-1">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="115-2-3102-39"></div></div></div>
 </section>
 
 <!-- ============ 二 ============ -->
@@ -305,6 +307,7 @@
     <tr><td>增殖細胞核抗原</td><td>PCNA</td><td>翼片核酸內切酶</td><td>flap endonuclease 1 (FEN1)</td></tr>
     <tr><td>端粒</td><td>telomere</td><td>端粒酶</td><td>telomerase</td></tr>
   </table></div></details>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="10-3">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="114-1-3102-43"></div><div class="q" data-id="112-2-3102-38"></div></div></div>
 </section>
 
 <section class="sec" id="s5">
@@ -353,9 +356,11 @@
   <div id="quiz"></div>
   <div class="score" id="score"></div>
 </section>
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（3 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 第 10 章導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 10 章導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 <script>
 const Q = [
  {q:"真核細胞的 DNA 型態與複製起始點數量，何者正確？",o:["圓形，只有一個起點","圓形，多個起點","線形，只有一個起點","線形，多個起點"],a:3,
@@ -390,6 +395,9 @@ const Q = [
   e:"YY 只可能來自父親；減數分裂 <b>II</b> 時 Y 的姊妹染色分體沒分開，才會得到 YY 精子。"}
 ];
 </script>
+<script>var CH_NO="10",CH_TITLE="第 10 章",D=[{"id": "115-2-3102-39", "s": "10-1", "l": "115-2 第 39 題", "t": "DNA 校對", "q": "DNA 複製過程中，下列何種酵素具有校對（proofreading）DNA 序列正確性的功能？", "o": ["引子酶（primase）", "拓撲異構酶（topoisomerase）", "5'→3'外切酶 (5'→3' exonuclease)", "3'→5'外切酶 (3'→5' exonuclease)"], "a": "D", "e": "DNA 聚合酶靠 3′→5′ 外切酶活性，發現接錯就倒退切掉。", "x": ["A ✕ 引子酶做 RNA 引子", "B ✕ 拓撲異構酶解開纏繞", "C ✕ 5′→3′ 外切酶用來去除引子", "D ✓ 3′→5′ 外切酶負責校對"], "w": "", "g": [["DNA", "去氧核糖核酸"], ["exonuclease", "外切酶"]]}, {"id": "114-1-3102-43", "s": "10-3", "l": "114-1 第 43 題", "t": "真核 DNA 聚合酶", "q": "關於真核細胞內參與DNA複製作用（replication）酵素的敘述，下列何者正確？", "o": ["DNA聚合酶α（DNA polymerase α）可移除引子（primer）", "DNA聚合酶β（DNA polymerase β）可複製粒線體內DNA", "DNA聚合酶γ（DNA polymerase γ）可合成引子（primer）", "DNA聚合酶δ（DNA polymerase δ）可校對（proofreading）複製之錯誤"], "a": "D", "e": "DNA 聚合酶 δ 有 3′→5′ 外切酶活性，能校對。", "x": ["A ✕ α 是做引子的", "B ✕ β 負責修復", "C ✕ γ 複製粒線體 DNA", "D ✓"], "w": "", "g": [["DNA", "去氧核糖核酸"]]}, {"id": "112-2-3102-38", "s": "10-3", "l": "112-2 第 38 題", "t": "DNA 複製", "q": "關於人類 DNA 複製（replication）的敘述，下列何者正確？", "o": ["DNA 聚合酶（DNA polymerase）負責加入核苷（nucleoside）", "DNA 引子酶（DNA primase）負責啟動 DNA 引子（DNA primer）合成", "解螺旋酶（helicase）不需耗能即可鬆開（unwind）DNA 雙股螺旋結構", "DNA 接合酶（DNA ligase）負責密封（seal）單股 DNA 缺口（nick）"], "a": "D", "e": "DNA 接合酶把岡崎片段之間的缺口封起來。", "x": ["A ✕ 加入的是核苷酸（dNTP），不是核苷", "B ✕ 引子酶做的是 RNA 引子", "C ✕ 解旋酶要消耗 ATP", "D ✓ 接合酶封缺口"], "w": "", "g": [["DNA", "去氧核糖核酸"]]}],SECN={"10-1": "DNA 複製的特性", "10-3": "真核細胞 DNA 複製"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

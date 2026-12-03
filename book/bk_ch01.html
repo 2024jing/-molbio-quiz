@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 1 章 核酸分子的結構</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="1">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 1 章　核酸分子的結構</h1>
   <div class="en">Chapter 1 ・ 老師第 1 講 The Structure of Nucleic Acids（講義 80 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（14 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 
 <div class="modebar"><span>閱讀模式</span>
@@ -370,6 +371,7 @@
     <tr><td>超螺旋</td><td>supercoiling</td><td>拓樸異構酶</td><td>topoisomerase</td></tr>
     <tr><td>連接數</td><td>linking number (Lk)</td><td>DNA 解旋酶（旋轉酶）</td><td>gyrase</td></tr>
   </table></div></details>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="1-2">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="115-2-3102-43"></div><div class="q" data-id="115-1-3102-43"></div><div class="q" data-id="114-2-3102-43"></div><div class="q" data-id="114-1-3102-42"></div><div class="q" data-id="113-2-3102-46"></div><div class="q" data-id="112-2-3102-25"></div><div class="q" data-id="112-1-3102-27"></div><div class="q" data-id="111-2-3102-24"></div><div class="q" data-id="111-2-3102-37"></div><div class="q" data-id="111-1-3102-36"></div><div class="q" data-id="114-1-3102-44"></div><div class="q" data-id="113-2-3102-31"></div><div class="q" data-id="113-1-3102-44"></div></div></div>
 </section>
 
 <!-- ============ 1-3 ============ -->
@@ -399,6 +401,7 @@
     <li>snRNA 剪接；miRNA、siRNA 做 RNA 干擾。</li>
     <li>rRNA：原核 5S／16S／23S；真核 5S／5.8S／18S／28S。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="1-2 續">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="111-1-3102-34"></div></div></div>
 </section>
 
 <!-- ============ 1-4 ============ -->
@@ -523,9 +526,11 @@
   <div class="score" id="score"></div>
 </section>
 
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（14 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 第 1 章導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 1 章導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 
 <script>
 const Q = [
@@ -567,6 +572,9 @@ const Q = [
   e:"唐氏症多為<b>21 號三染色體</b>（染色體數目異常），確診用染色體檢驗。"}
 ];
 </script>
+<script>var CH_NO="01",CH_TITLE="第 1 章",D=[{"id": "115-2-3102-43", "s": "1-2", "l": "115-2 第 43 題", "t": "尿酸的代謝", "q": "有關尿酸的敘述，下列何者錯誤？", "o": ["人體內的尿酸可經由 urase 作用分解為氨和二氧化碳", "人體內的尿酸會被進一步代謝為尿素", "某些哺乳類動物體內的尿酸被 urate oxidase 作用形成 allantoin 排出", "人體內血液中尿酸值偏高會導致痛風"], "a": "AB", "e": "人沒有尿酸氧化酶，尿酸就是嘌呤分解的終點，直接排出：不會分解成氨和 CO₂，也不會變成尿素。", "x": ["A ✓ 錯誤：人不會分解尿酸", "B ✓ 錯誤：尿酸不會變成尿素", "C ✕ 正確：其他哺乳類可變成尿囊素", "D ✕ 正確"], "w": "考選部更正：A、B 或 AB 都給分。", "g": [["urase", "尿素酶（原題拼法）"], ["urate oxidase", "尿酸氧化酶"], ["allantoin", "尿囊素"]]}, {"id": "115-1-3102-43", "s": "1-2", "l": "115-1 第 43 題", "t": "嘌呤補救途徑與 Lesch-Nyhan 症候群", "q": "萊希－尼亨症候群（Lesch-Nyhan syndrome）遺傳疾病是因何種生化路徑之酵素缺陷，造成hypoxanthine和guanine在體內過量累積？", "o": ["肝醣分解作用（glycogenolysis）", "糖解作用（glycolysis）", "嘌呤補救合成途徑（purine salvage pathway)", "嘧啶補救合成途徑（pyrimidine salvage pathway)"], "a": "C", "e": "Lesch-Nyhan 症候群是嘌呤補救途徑的 HGPRT 酵素缺陷，次黃嘌呤和鳥糞嘌呤無法回收再利用，只能分解成尿酸，造成高尿酸血症與神經症狀。", "x": ["A ✕", "B ✕", "C ✓ 嘌呤補救途徑（HGPRT）", "D ✕ 嘧啶與次黃嘌呤無關"], "w": "", "g": [["hypoxanthine", "次黃嘌呤"], ["guanine", "鳥嘌呤"]]}, {"id": "114-2-3102-43", "s": "1-2", "l": "114-2 第 43 題", "t": "嘌呤環氮原子的來源", "q": "下列何者不是提供嘌呤（purine）生合成環狀結構中氮的來源？", "o": ["丙胺酸（alanine）", "天門冬胺酸（aspartate）", "麩醯胺酸（glutamine）", "甘胺酸（glycine）"], "a": "A", "e": "嘌呤環的 4 個氮來自麩醯胺酸（2 個）、甘胺酸（1 個）、天門冬胺酸（1 個）。丙胺酸不參與。", "x": ["A ✓ 丙胺酸不參與", "B ✕ 提供 1 個氮", "C ✕ 提供 2 個氮", "D ✕ 提供 1 個氮"], "w": "", "g": []}, {"id": "114-1-3102-42", "s": "1-2", "l": "114-1 第 42 題", "t": "胸苷酸的原料", "q": "下列那個分子不是體內合成胸苷單磷酸（thymidine monophosphate, TMP）的重要前驅物？", "o": ["天門冬胺酸（aspartate）", "磷酸核糖焦磷酸（phosphoribosyl pyrophosphate, PRPP）", "葉酸（folate）", "甘胺酸（glycine）"], "a": "D", "e": "嘧啶由天門冬胺酸＋胺甲醯磷酸做成，再接 PRPP；dUMP 變 dTMP 要葉酸給甲基。甘胺酸是做「嘌呤」用的。", "x": ["A ✕ 需要", "B ✕ 需要", "C ✕ 需要", "D ✓ 甘胺酸"], "w": "", "g": [["TMP", "胸苷單磷酸"], ["PRPP", "磷酸核糖焦磷酸"]]}, {"id": "113-2-3102-46", "s": "1-2", "l": "113-2 第 46 題", "t": "痛風的用藥", "q": "下列何者為嘌呤（purine）之類似物（analog），可作為減緩痛風（gout）症狀之用藥？", "o": ["Allopurinol", "8-Azaquanine", "5-Fluouracil", "Statin"], "a": "A", "e": "allopurinol 是次黃嘌呤的類似物，抑制黃嘌呤氧化酶，減少尿酸生成。5-氟尿嘧啶是嘧啶類似物的抗癌藥；statin 是降膽固醇藥。", "x": ["A ✓ allopurinol", "B ✕ 嘌呤類似物，但不是痛風藥", "C ✕ 嘧啶類似物", "D ✕ 降膽固醇藥"], "w": "", "g": [["Allopurinol", "異嘌呤醇（痛風藥）"], ["8-Azaguanine", "8-氮鳥嘌呤（嘌呤類似物）"], ["5-Fluouracil", "5-氟尿嘧啶（抗癌藥）"], ["Statin", "史他汀（降膽固醇藥）"]]}, {"id": "112-2-3102-25", "s": "1-2", "l": "112-2 第 25 題", "t": "嘌呤的分解", "q": "對於嘌呤核苷酸（purine nucleotides）分解的敘述，下列何者正確？", "o": ["人體內嘌呤核苷酸分解過程是由核苷酸（nucleotides）降解為核苷（nucleosides），再由核苷降解為鹼基，最後形成終產物", "人體內嘌呤核苷酸分解過程包括還原作用（reduction）與轉胺作用（transamination）", "人體內具有酵素可將嘌呤環狀結構打開而形成中間產物尿囊素（allantoin）", "人體內分解嘌呤之最終產物為尿素（urea）"], "a": "A", "e": "核苷酸 → 核苷 → 鹼基 → 尿酸。", "x": ["A ✓", "B ✕ 包括去胺和氧化，不是還原、轉胺", "C ✕ 人沒有尿酸酶，不會變尿囊素", "D ✕ 最終產物是尿酸"], "w": "", "g": []}, {"id": "112-1-3102-27", "s": "1-2", "l": "112-1 第 27 題", "t": "嘌呤的原料", "q": "下列何種胺基酸不會參與人體內嘌呤核苷酸（purine nucleotides ）的生合成作用（ de novo synthesis）？", "o": ["天門冬胺酸（aspartate）", "半胱胺酸（cysteine）", "甘胺酸（glycine）", "麩醯胺酸（glutamine）"], "a": "B", "e": "嘌呤環用到甘胺酸、天門冬胺酸、麩醯胺酸（還有 CO₂ 和葉酸給的單碳），沒有半胱胺酸。", "x": ["A ✕ 有用到", "B ✓ 半胱胺酸沒有", "C ✕ 有用到（整個甘胺酸都進去）", "D ✕ 有用到"], "w": "", "g": [["de novo synthesis", "從頭合成"]]}, {"id": "111-2-3102-24", "s": "1-2", "l": "111-2 第 24 題", "t": "嘧啶的生合成", "q": "下列何者會參與嘧啶核苷酸（pyrimidine nucleotides）於人體內生合成作用（de novo synthesis）？", "o": ["丙胺酸（alanine）", "GTP（guanosine triphosphate）", "輔酶 Q（coenzyme Q）", "葉酸（folate）"], "a": "C", "e": "嘧啶合成時，二氫乳清酸去氫酶在粒線體把電子交給輔酶 Q。", "x": ["A ✕ 用的是天門冬胺酸，不是丙胺酸", "B ✕ 不需要 GTP", "C ✓ 輔酶 Q", "D ✕ 考選部不採"], "w": "酸其實參與胸腺嘧啶（dTMP）的合成；若指 UMP 的從頭合成則不需要，依考選部答案 C。", "g": [["GTP", "三磷酸鳥苷"], ["guanosine triphosphate", "三磷酸鳥苷"], ["coenzyme Q", "輔酶 Q（泛醌）"]]}, {"id": "111-2-3102-37", "s": "1-2", "l": "111-2 第 37 題", "t": "嘌呤與嘧啶", "q": "關於嘌呤（purine）與嘧啶（pyrimidine）的敘述，下列何者錯誤？", "o": ["嘌呤與嘧啶結構皆含有 N（nitrogen）", "嘌呤的環狀結構較嘧啶的環狀結構小", "guanine 為一種嘌呤", "thymine 結構含有甲基（-CH3）"], "a": "B", "e": "嘌呤是兩個環（較大），嘧啶只有一個環。", "x": ["A ✕ 正確：都含氮", "B ✓ 錯誤：嘌呤比嘧啶大", "C ✕ 正確：鳥嘌呤是嘌呤", "D ✕ 正確：胸腺嘧啶有甲基"], "w": "", "g": [["nitrogen", "氮"], ["guanine", "鳥嘌呤"], ["thymine", "胸腺嘧啶"]]}, {"id": "111-1-3102-36", "s": "1-2", "l": "111-1 第 36 題", "t": "嘌呤的分解", "q": "下列關於嘌呤核苷（purine nucleosides）分解的敘述，何者正確？", "o": ["分解之最終產物為尿素（urea）", "分解過程包括去胺作用（deamination）", "分解過程最後一步驟為還原作用（reduction）", "若嘌呤核苷磷酸酶（purine nucleoside phoshorylase）缺乏，會導致貧血"], "a": "B", "e": "嘌呤分解要先去胺（腺苷 → 肌苷），最後由黃嘌呤氧化酶氧化成尿酸。", "x": ["A ✕ 最終產物是尿酸", "B ✓ 有去胺作用", "C ✕ 最後一步是氧化（黃嘌呤氧化酶）", "D ✕ PNP 缺乏造成免疫缺陷，不是貧血"], "w": "", "g": []}, {"id": "114-1-3102-44", "s": "1-2", "l": "114-1 第 44 題", "t": "核酸的性質", "q": "有關核酸性質的敘述，下列何者正確？", "o": ["DNA分子的五碳糖上C-2'的-OH被-H所取代", "DNA在鹼性條件下可被水解，但RNA不會", "DNA與RNA在酸性條件下無法被水解", "DNA加熱變性後，在UV 260 nm波長下之吸光值高於RNA"], "a": "A", "e": "DNA 是「去氧」核糖：2′ 碳上的 –OH 換成 –H。", "x": ["A ✓", "B ✕ 剛好相反：RNA 在鹼性下會水解", "C ✕ 酸性下會水解", "D ✕ 變性後吸光值上升，但不是「高於 RNA」的比較"], "w": "", "g": [["DNA", "去氧核糖核酸"], ["RNA", "核糖核酸"], ["UV 260 nm", "波長 260 奈米的紫外光吸收"]]}, {"id": "113-2-3102-31", "s": "1-2", "l": "113-2 第 31 題", "t": "雙股核酸的熱穩定性", "q": "關於雙股核酸分子：①DNA-DNA　②RNA-RNA　③DNA-RNA，對熱穩定性的比較，下列排序何者正確？", "o": ["①＞③＞②", "①＞②＞③", "②＞③＞①", "②＞①＞③"], "a": "C", "e": "RNA 的 2′-羥基使雙股呈較緊密的 A 型螺旋，RNA-RNA 雙股最穩定，其次是 DNA-RNA 雜合，DNA-DNA 最低。", "x": ["A ✕", "B ✕", "C ✓ RNA-RNA 最穩", "D ✕"], "w": "", "g": [["DNA-DNA", "DNA 與 DNA 雙股"], ["RNA-RNA", "RNA 與 RNA 雙股"], ["DNA-RNA", "DNA 與 RNA 雜合雙股"]]}, {"id": "113-1-3102-44", "s": "1-2", "l": "113-1 第 44 題", "t": "DNA 的結構", "q": "關於DNA（deoxyribonucleic acid）結構的敘述，下列何者正確？", "o": ["DNA之去氧核苷酸（deoxynucleotide）組成，包括去氧腺嘌呤核苷酸（deoxyadenylate）、去氧胞嘧啶核苷酸（deoxycytidylate）、胸腺嘧啶核苷酸（thymidylate）及尿嘧啶核苷酸（uridylate）", "DNA分子之去氧腺苷核苷酸（deoxyadenosine nucleotide）濃度與胸苷核苷酸（thymidine nucleotide）濃度相同", "DNA雙股螺旋結構主要是由嘌呤（purine）與嘧啶（pyrimidine）間的共價鍵（covalent bond）來維繫", "大部分DNA雙股螺旋是左旋（left handed），即逆時鐘形式"], "a": "B", "e": "A 和 T 配對，所以 DNA 裡 A 和 T 的量相同。", "x": ["A ✕ DNA 沒有尿嘧啶", "B ✓ A＝T", "C ✕ 兩股之間靠氫鍵", "D ✕ 大部分是右旋（B 型）"], "w": "", "g": [["DNA", "去氧核糖核酸"], ["deoxyribonucleic acid", "去氧核糖核酸"]]}, {"id": "111-1-3102-34", "s": "1-2 續", "l": "111-1 第 34 題", "t": "各種 RNA", "q": "下列關於不同 RNA（ribonucleic acid）的敘述，何者正確？", "o": ["訊息 RNA（messenger RNA, mRNA）本身可攜帶胺基酸合成蛋白質", "人體內的核糖體（ribosome）中，核糖體 RNA（ribosomal RNA, rRNA）大小為 30S", "小核 RNA（small nuclear RNA, snRNA）參與轉運 RNA（transfer RNA, tRNA）製造過程", "轉運 RNA（transfer RNA, tRNA）相較於其他種類 RNA，含有最多之非典型鹼基"], "a": "D", "e": "tRNA 有很多經過修飾的非典型鹼基（例：假尿嘧啶）。", "x": ["A ✕ 攜帶胺基酸的是 tRNA", "B ✕ 人類核糖體是 80S（40S＋60S）", "C ✕ snRNA 參與 mRNA 剪接", "D ✓ tRNA 非典型鹼基最多"], "w": "", "g": [["RNA", "核糖核酸"], ["ribonucleic acid", "核糖核酸"], ["messenger RNA", "傳訊 RNA"], ["mRNA", "傳訊 RNA"], ["ribosomal RNA", "核糖體 RNA"], ["rRNA", "核糖體 RNA"], ["small nuclear RNA", "小核 RNA"], ["snRNA", "小核 RNA"], ["transfer RNA", "轉運 RNA"], ["tRNA", "轉運 RNA"]]}],SECN={"1-2": "去氧核醣核酸（DNA）的結構", "1-2 續": "核醣核酸（RNA）的結構與種類"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

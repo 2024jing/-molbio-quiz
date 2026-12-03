@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 11 章 DNA 的突變與修補</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="11">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 11 章　DNA 的突變與修補</h1>
   <div class="en">Chapter 11 ・ 老師第 3 講 DNA Mutation and Repair（講義 50 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（4 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -201,6 +202,7 @@
     <li>轉換＝同類換，倒換＝跨類換；亞硝酸 C→U、BrdU 取代 T、黃麴毒素 B1 與 G 形成加成物。</li>
     <li>A 型血友病＝F8 倒位；CML＝t(9;22) BCR-ABL；Burkitt＝t(8;14) c-myc。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="11-1">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="113-2-3102-47"></div><div class="q" data-id="111-1-3102-37"></div><div class="q" data-id="115-1-3102-41"></div></div></div>
 </section>
 
 <!-- ============ 二 ============ -->
@@ -310,6 +312,7 @@
     <li>雙股斷裂：同質性重組或 NHEJ（高等真核主要）。</li>
     <li>SOS：LexA 抑制、RecA 活化 → LexA 分解；錯誤傾向。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="11-3">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="115-2-3102-47"></div></div></div>
 </section>
 
 <section class="sec" id="s4">
@@ -373,9 +376,11 @@
   <div id="quiz"></div>
   <div class="score" id="score"></div>
 </section>
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（4 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 第 11 章導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 11 章導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 <script>
 const Q = [
  {q:"下列何者會導致嘧啶二聚體（pyrimidine dimer）形式的 DNA 損傷？（111 年國考題選項改寫）",o:["烷化作用","去胺作用","紫外線照射","去嘌呤作用"],a:2,
@@ -412,6 +417,9 @@ const Q = [
   e:"XP 患者 <b>NER</b> 有缺陷，無法修 UV 損傷，對陽光極敏感、易得皮膚癌，屬體染色體隱性遺傳。"}
 ];
 </script>
+<script>var CH_NO="11",CH_TITLE="第 11 章",D=[{"id": "115-2-3102-47", "s": "11-3", "l": "115-2 第 47 題", "t": "著色性乾皮症", "q": "遺傳疾病中的著色性乾皮症（xeroderma pigmentosum）是因何者的作用異常所引起？", "o": ["胺基酸代謝（amino acid metabolism）", "DNA 修復（DNA repair）", "脂肪酸代謝（fatty acid metabolism）", "維生素 A 代謝（vitamin A metabolism）"], "a": "B", "e": "DNA 修復（核苷酸切除修復）缺陷，紫外線造成的 DNA 傷害修不好，容易皮膚癌。", "x": ["A ✕", "B ✓ DNA 修復", "C ✕", "D ✕"], "w": "", "g": [["DNA", "去氧核糖核酸"]]}, {"id": "113-2-3102-47", "s": "11-1", "l": "113-2 第 47 題", "t": "DNA 複製的時期", "q": "若哺乳動物DNA損傷時，不完整之DNA複製（replication）會發生在細胞週期（cell cycle）之那一期？", "o": ["G1期", "G2期", "M期", "S期"], "a": "D", "e": "DNA 複製在細胞週期的 S 期進行。DNA 受損時，若在 S 期複製，可能發生不完整的複製。", "x": ["A ✕", "B ✕", "C ✕", "D ✓ S 期"], "w": "", "g": [["DNA", "去氧核糖核酸"]]}, {"id": "111-1-3102-37", "s": "11-1", "l": "111-1 第 37 題", "t": "DNA 損傷的種類", "q": "下列何者會導致嘧啶二聚體（pyrimidine dimer）結構形式之 DNA 損傷？", "o": ["烷化作用（alkylation）", "去胺作用（deamination）", "去嘌呤作用（depurination）", "甲基化作用（methylation）"], "a": "A", "e": "考選部答案為烷化作用。教科書上嘧啶二聚體最典型的原因是紫外線，本題選項沒有紫外線。", "x": ["A ✓ 考選部答案", "B ✕ 去胺作用造成鹼基改變（C → U）", "C ✕ 去嘌呤作用造成無鹼基位置", "D ✕ 甲基化多用於基因調控"], "w": "啶二聚體通常由紫外線造成，選項都不典型；依考選部答案 A。", "g": [["DNA", "去氧核糖核酸"]]}, {"id": "115-1-3102-41", "s": "11-1", "l": "115-1 第 41 題", "t": "基因突變的種類", "q": "下列那一種基因突變對蛋白質的功能影響最大？", "o": ["silent mutation（or synonymous）", "missense mutation", "nonsense mutation", "frameshift mutation"], "a": "D", "e": "框移突變是插入或缺失的鹼基數不是 3 的倍數，使突變點之後所有的密碼子都讀錯，胺基酸序列全部改變，對蛋白質功能的影響最大。", "x": ["A ✕ 胺基酸不變", "B ✕ 換一個胺基酸", "C ✕ 提早停止，影響也大，但框移更徹底", "D ✓ 後面全部讀錯"], "w": "", "g": [["silent mutation", "沉默突變"], ["missense mutation", "錯義突變"], ["nonsense mutation", "無義突變"], ["frameshift mutation", "框移突變"]]}],SECN={"11-1": "DNA 突變與損傷", "11-3": "結構損傷的修補機制"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>

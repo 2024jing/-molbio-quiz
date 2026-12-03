@@ -19,7 +19,7 @@ document.querySelectorAll('figure').forEach(f=>{f.addEventListener('click',()=>f
 let answered=0, correct=0;
 const box=document.getElementById('quiz');
 if(box && typeof Q!=='undefined') Q.forEach((it,i)=>{
-  const d=document.createElement('div'); d.className='q';
+  const d=document.createElement('div'); d.className='q sq';
   d.innerHTML=`<div class="qt">${i+1}. ${it.q}</div>`;
   const exp=document.createElement('div'); exp.className='exp';
   it.o.forEach((t,j)=>{

@@ -4,13 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>分子生物學 課本章節版｜第 5 章 真核細胞基因的轉錄</title>
-<link rel="stylesheet" href="mb.css">
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
 </head>
 <body id="top" data-ch="5">
 <header>
-  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依葉景生老師講義整理</div>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 5 章　真核細胞基因的轉錄</h1>
   <div class="en">Chapter 5 ・ 老師第 5 講 Eukaryotic Transcription（講義 63 頁）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><button data-test="all">📝 本章測驗（2 題）</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -110,6 +111,7 @@
     <li>增強子、靜止子：無方向、無位置限制；靜止子使染色質緊縮。</li>
     <li>原核：σ 辨認 −10（Pribnow）與 −35。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="5-1">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="113-1-3102-32"></div></div></div>
 </section>
 
 <!-- ============ 二 ============ -->
@@ -197,6 +199,7 @@
     <li>rRNA：原核 5/16/23S，真核 5/5.8/18/28S；5S 由 pol III 做。</li>
     <li>pol III 內在啟動子：5S（A＋C，TFIIIA）、tRNA（A＋B，TFIIIC）。</li>
   </ul></div>
+<div class="quiz"><h3 class="qhead">本節營養師國考題 <span class="cnt"></span><button class="t" data-test="5-2">📝 測驗本節</button><button class="redo">重做</button></h3><div class="qs"><div class="q" data-id="112-1-3102-38"></div></div></div>
 </section>
 
 <!-- ============ 三 ============ -->
@@ -312,9 +315,11 @@
   <div id="quiz"></div>
   <div class="score" id="score"></div>
 </section>
+<button class="chtest" id="chtest" data-test="all">📝 做本章營養師國考題測驗（2 題，可選範圍、記錄成績）</button>
 </main>
 <a class="top" href="#top" aria-label="回到頂端">↑</a>
-<footer>分子生物學 課本章節版 第 5 章導讀｜依葉景生老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 5 章導讀｜依老師講義整理，標「補充」者為一般知識；如有出入以講義與老師上課內容為準</footer>
 <script>
 const Q = [
  {q:"下列關於啟動子（promoter）的描述，何者正確？",o:["mRNA 開始被翻譯的 DNA 序列","開始轉錄生成 mRNA 的那段序列","RNA 聚合酶最初與 DNA 結合的那段序列","阻抑蛋白結合的部位"],a:2,
@@ -347,6 +352,9 @@ const Q = [
   e:"正在轉錄的區域是鬆散的<b>常染色質</b>，對 DNase 敏感。"}
 ];
 </script>
+<script>var CH_NO="05",CH_TITLE="第 5 章",D=[{"id": "112-1-3102-38", "s": "5-2", "l": "112-1 第 38 題", "t": "真核生物的轉錄", "q": "關於真核生物（eukaryotes）mRNA 轉錄作用（transcription）的敘述，下列何者正確？", "o": ["RNA 聚合酶 II（RNA polymerase II）可與增強子（enhancer）及啟動子（promoter）結合，調節轉錄作用", "過程中會保留內含子（intron），因其為主要譯碼（coding）區域", "過程中包括 RNA 剪接（splicing），主要將所有內含子（intron）拼接在一起", "最後形成之 mRNA 在 3’末端會加上帽子結構（capping）"], "a": "A", "e": "RNA 聚合酶 II 結合啟動子，並和增強子透過轉錄因子一起調控。", "x": ["A ✓ 正確", "B ✕ 內含子會被剪掉，外顯子才是編碼區", "C ✕ 剪接是把外顯子接起來", "D ✕ 帽子在 5′ 端；3′ 端加 poly-A 尾"], "w": "", "g": [["mRNA", "傳訊 RNA"], ["RNA", "核糖核酸"], ["RNA polymerase II", "RNA 聚合酶 II"]]}, {"id": "113-1-3102-32", "s": "5-1", "l": "113-1 第 32 題", "t": "足跡法", "q": "Footprinting或DNase protection的分析方法常被應用於判斷下列何種狀況？", "o": ["突變所造成受損DNA的區域", "染色體上特定基因的位置", "單股DNA分子上內生性雙股區域的位置", "特定蛋白質（例如repressor、polymerase等）與DNA的結合狀況"], "a": "D", "e": "DNA 被蛋白質結合的地方會被保護、不被 DNase 切，用來找蛋白質結合在 DNA 的哪裡。", "x": ["A ✕", "B ✕", "C ✕", "D ✓ 蛋白質與 DNA 的結合位置"], "w": "", "g": [["Footprinting", "足跡法"], ["DNase protection", "DNase 保護（足跡法）"], ["DNA", "去氧核糖核酸"], ["repressor", "抑制子"], ["polymerase", "聚合酶"]]}],SECN={"5-1": "啟動子與順向調控元素", "5-2": "基因轉錄的起始"};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
 <script src="bk_core.js"></script>
 </body>
 </html>
