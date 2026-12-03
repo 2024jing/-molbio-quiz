@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分子生物學 課本章節版｜第 3 章 原核細胞基因的轉錄與調控</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
+</head>
+<body id="top" data-ch="3">
+<header>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
+  <h1>第 3 章　原核細胞基因的轉錄與調控</h1>
+  <div class="en">Chapter 3 Transcription and Gene Regulation in Prokaryotes ・ 老師講義未單獨教授（本章為補充）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
+</header>
+<div class="modebar"><span>閱讀模式</span>
+  <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
+  <button id="mFull" onclick="setMode('full')">完整</button>
+</div>
+<main>
+<div class="briefhint">精簡模式只顯示每段的灰框重點；想看說明、例子與圖，按各節的「展開本節詳細內文」，或切到「完整」。</div>
+<div class="note"><b>本章說明：</b>老師第 5 講（本書第 5 章）只用一小段「原核 RNA 聚合酶與啟動子」做對照，習作也有 4 題原核題。乳糖操縱組等內容老師沒有教，以下依<b>一般分子生物學教科書</b>整理，<b>整章屬 <span class="add">補充</span></b>，小節對照課本目錄 3-1～3-5。</div>
+<nav class="toc">
+  <b>本章目錄</b>
+  <a href="#s0">本章地圖：細菌怎麼「看情況」開關基因</a>
+  <a href="#s1">3-1 轉錄調控序列</a>
+  <a href="#s2">3-2 原核細胞的轉錄</a>
+  <a class="sub" href="#s2a">RNA 聚合酶與 σ 因子</a>
+  <a class="sub" href="#s2b">起始、延伸、終止</a>
+  <a href="#s3">3-3 早期研究：乳糖操縱組</a>
+  <a class="sub" href="#s3a">操縱組的構造</a>
+  <a class="sub" href="#s3b">負調控：阻遏蛋白與誘導物</a>
+  <a class="sub" href="#s3c">正調控：CAP–cAMP 與葡萄糖效應</a>
+  <a class="sub" href="#s3d">突變株與四種情況總表</a>
+  <a href="#s4">3-4 操縱組調控機制的多樣性</a>
+  <a class="sub" href="#s4a">色胺酸操縱組：可抑制型</a>
+  <a class="sub" href="#s4b">衰減作用</a>
+  <a href="#s5a">3-5 適應環境的基因調控系統</a>
+  <a href="#s5">考試關聯</a>
+  <a href="#s6">本章重點整理</a>
+  <a href="#s7">自我檢測（互動）</a>
+</nav>
+
+<section class="sec" id="s0">
+  <h2>本章地圖：細菌怎麼「看情況」開關基因</h2>
+  <div class="en">Big picture</div>
+  <div class="lead"><b>破題</b>　細菌沒有細胞核，環境一變就要馬上改做別的酵素才能活下去。它的方法是：<span class="key">把功能相關的基因排在一起、共用一個開關（操縱組），再讓「環境中的小分子」去控制開關蛋白。</span>先看 DNA 上有哪些開關位置（3-1）和轉錄機器（3-2），再看兩個經典範例：乳糖操縱組（3-3）與色胺酸操縱組（3-4），最後是應付高溫、缺養分等壓力的全面性系統（3-5）。</div>
+  <figure class="pic"><svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#374151"/></marker></defs>
+    <g font-size="12" text-anchor="middle">
+      <rect x="10" y="20" width="130" height="44" rx="10" fill="#fffbeb" stroke="#b45309"/><text x="75" y="40">環境訊號</text><text x="75" y="56" font-size="11">乳糖、葡萄糖、色胺酸</text>
+      <path d="M140 42 h38" stroke="#374151" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="180" y="20" width="120" height="44" rx="10" fill="#f5f3ff" stroke="#7c3aed"/><text x="240" y="40">調控蛋白</text><text x="240" y="56" font-size="11">阻遏蛋白／CAP</text>
+      <path d="M300 42 h38" stroke="#374151" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="340" y="20" width="130" height="44" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="405" y="40">DNA 上的開關</text><text x="405" y="56" font-size="11">操作子、CAP 結合位</text>
+      <path d="M405 64 v26" stroke="#374151" stroke-width="2" marker-end="url(#a3)"/>
+      <rect x="250" y="92" width="220" height="36" rx="10" fill="#f0fdf4" stroke="#15803d"/><text x="360" y="115">一整組結構基因一起開或關</text>
+    </g></svg><figcaption>圖 3-1　原核基因調控的基本邏輯。</figcaption></figure>
+  <div class="bridge">為什麼要學細菌？Jacob 與 Monod 在 1961 年用乳糖操縱組建立了「基因可以被調控」的觀念（1965 年諾貝爾獎），第 6 章真核的轉錄因子、增強子都是在這個基礎上發展的。另外，附錄的藍白篩選、IPTG 誘導表現，用的就是本章的 lac 系統。</div>
+</section>
+
+<!-- ============ 3-1 ============ -->
+<section class="sec det" id="s1">
+  <h2><span class="no">3-1</span>轉錄調控序列</h2>
+  <div class="en">Transcriptional Regulatory Sequences</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>原核 DNA 上與轉錄有關的位置：啟動子、操作子、活化子結合位、終止子。</div><div><span class="lt lt2">名詞先分清</span><b>順向（cis）</b>＝DNA 上的位置；<b>反向（trans）</b>＝會擴散、可結合上去的蛋白質。</div></div>
+  <div class="oneline">原核啟動子有 −35 區（TTGACA）與 −10 區（Pribnow box，TATAAT），兩者間隔 16–18 bp，由 σ 因子辨認。操作子（operator）是阻遏蛋白結合處，通常與啟動子重疊或在其下游；活化子（如 CAP）結合在啟動子上游。操縱組（operon）＝啟動子＋操作子＋一組共同轉錄的結構基因。</div>
+  <figure class="pic"><svg viewBox="0 0 480 120" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="11" text-anchor="middle">
+      <line x1="10" y1="50" x2="470" y2="50" stroke="#9ca3af" stroke-width="2"/>
+      <rect x="20" y="40" width="60" height="20" fill="#ede9fe" stroke="#7c3aed"/><text x="50" y="54">CAP 位</text>
+      <rect x="90" y="40" width="50" height="20" fill="#fde68a" stroke="#b45309"/><text x="115" y="54">−35</text>
+      <text x="152" y="34" font-size="10" fill="#6b7280">16–18 bp</text>
+      <rect x="165" y="40" width="50" height="20" fill="#fde68a" stroke="#b45309"/><text x="190" y="54">−10</text>
+      <rect x="215" y="40" width="50" height="20" fill="#fecdd3" stroke="#be123c"/><text x="240" y="54">操作子</text>
+      <text x="228" y="80" fill="#15803d">+1</text>
+      <rect x="270" y="40" width="60" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="300" y="54">基因 A</text>
+      <rect x="330" y="40" width="60" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="360" y="54">基因 B</text>
+      <rect x="390" y="40" width="40" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="410" y="54">C</text>
+      <path d="M440 50 q8 -18 16 0" stroke="#374151" fill="none"/><text x="450" y="80">終止子</text>
+      <text x="115" y="80">TTGACA</text><text x="180" y="80">TATAAT</text>
+      <text x="240" y="108" fill="#1d4ed8">同一條多順反子 mRNA →</text>
+    </g></svg><figcaption>圖 3-2　典型原核操縱組。啟動子（−35、−10）由 σ 因子辨認。</figcaption></figure>
+  <p class="core">基因表現依控制方式可分為：<b>構成性</b>（constitutive，一直表現，如管家基因）、<b>可誘導</b>（inducible，平常關、有受質才開，如 lac）、<b>可抑制</b>（repressible，平常開、產物多了就關，如 trp）。</p>
+  <div class="warn"><b class="t">易錯：</b>Pribnow box 是<b>原核</b>的 −10 區；真核的 TATA 盒在 −25～−35（第 5 章）。啟動子在 DNA 上，SD 序列（核糖體結合位）在 mRNA 上（第 8 章）。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>−35 TTGACA、−10 TATAAT（Pribnow），間隔 16–18 bp。</li>
+    <li>操作子＝阻遏蛋白結合處；CAP 位在上游。</li>
+    <li>構成性、可誘導（lac）、可抑制（trp）。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 3-2 ============ -->
+<section class="sec det" id="s2">
+  <h2><span class="no">3-2</span>原核細胞的轉錄</h2>
+  <div class="en">Transcription in Prokaryotes</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>細菌只有一種 RNA 聚合酶，靠 σ 因子認啟動子；終止有兩種方式。</div><div><span class="lt lt2">考試重心</span>全酶＝核心酶＋σ；ρ 依賴與 ρ 非依賴終止（習作單元 5 有考）。</div></div>
+  <div class="oneline">大腸桿菌 RNA 聚合酶核心酶為 α₂ββ′ω，加上 σ 成為全酶。σ 辨認啟動子、形成開放複合體，合成約 10 個核苷酸後離開。終止分兩種：ρ 非依賴型靠 GC 富集的髮夾結構加一串 U；ρ 依賴型靠 ρ 蛋白（ATP 依賴的解旋酶）追上聚合酶把 RNA 拉下來。轉錄與轉譯可同時進行。</div>
+
+<h3 id="s2a">RNA 聚合酶與 σ 因子</h3>
+  <div class="tblwrap"><table>
+    <tr><th>次單元</th><th>功能</th></tr>
+    <tr><td>α（2 個）</td><td>組裝核心酶；與部分活化子（如 CAP）接觸</td></tr>
+    <tr><td>β</td><td>催化中心（<b>利福平</b> rifampicin 的作用目標）</td></tr>
+    <tr><td>β′</td><td>結合 DNA 模板</td></tr>
+    <tr><td>ω</td><td>協助組裝</td></tr>
+    <tr><td><b>σ</b></td><td><b>辨認啟動子</b>，起始後離開</td></tr>
+  </table></div>
+  <p class="core">不同 σ 因子認不同啟動子：<b>σ⁷⁰</b> 負責大多數管家基因；<b>σ³²</b> 負責熱休克基因；σ⁵⁴ 負責氮代謝基因。換 σ 就等於一次切換一大群基因（3-5）。</p>
+
+<h3 id="s2b">起始、延伸、終止</h3>
+  <p class="core"><b>起始</b>：全酶結合啟動子形成<b>封閉複合體</b> → −10 附近解開約 12–14 bp 成<b>開放複合體</b> → 先反覆合成短片段（流產起始）→ 長到約 10 nt 後 σ 離開，進入<b>延伸</b>（轉錄泡約 17 bp，每秒約 40 nt）。</p>
+  <figure class="pic"><svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="12">
+      <text x="10" y="18" font-weight="bold" fill="#1d4ed8">ρ 非依賴型（內在終止子）</text>
+      <path d="M40 90 v-30 q0 -22 18 -22 q18 0 18 22 v30" fill="none" stroke="#7c3aed" stroke-width="3"/>
+      <text x="58" y="76" text-anchor="middle" font-size="10" fill="#7c3aed">GC 對</text>
+      <path d="M76 90 h60" stroke="#7c3aed" stroke-width="3"/>
+      <text x="106" y="108" text-anchor="middle" fill="#be123c">UUUUUU</text>
+      <text x="10" y="134" font-size="11">髮夾使聚合酶停頓，A–U 配對太弱 → RNA 脫落</text>
+      <text x="260" y="18" font-weight="bold" fill="#b45309">ρ 依賴型</text>
+      <rect x="390" y="66" width="60" height="34" rx="10" fill="#bfdbfe" stroke="#1d4ed8"/><text x="420" y="88" text-anchor="middle" font-size="11">RNA pol</text>
+      <path d="M260 90 h130" stroke="#7c3aed" stroke-width="3"/>
+      <circle cx="300" cy="80" r="16" fill="#fde68a" stroke="#b45309"/><text x="300" y="85" text-anchor="middle">ρ</text>
+      <path d="M318 74 h48" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="268" y="122" font-size="11">ρ 結合 RNA 上的 rut 位，耗 ATP</text>
+      <text x="268" y="138" font-size="11">沿 RNA 追上停頓的聚合酶，解開雜合</text>
+    </g></svg><figcaption>圖 3-3　原核轉錄終止的兩種方式。</figcaption></figure>
+  <div class="exam"><b class="t">考點</b>習作單元 5 第 34 題：原核內在終止子＝<b>GC 富集反向重複（髮夾）＋富含 A/T 區（RNA 上一串 U）</b>。全酶與核心酶差在 σ，不是 β（單元 5 第 24 題）。</div>
+  <div class="bridge">細菌沒有核膜，RNA 一邊被做出來，核糖體就一邊在上面轉譯——這讓 3-4 的「衰減作用」成為可能：核糖體走得快或慢，會直接改變前方 RNA 的摺疊。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>核心酶 α₂ββ′ω＋σ＝全酶；σ 認啟動子；利福平抑制 β。</li>
+    <li>σ⁷⁰ 管家、σ³² 熱休克。</li>
+    <li>封閉 → 開放複合體 → 流產起始 → σ 離開 → 延伸。</li>
+    <li>終止：內在（髮夾＋U 串）／ρ 依賴（rut、ATP 解旋）。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 3-3 ============ -->
+<section class="sec det" id="s3">
+  <h2><span class="no">3-3</span>早期研究：乳糖操縱組</h2>
+  <div class="en">The lac Operon</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>大腸桿菌如何只在「有乳糖、沒葡萄糖」時才大量做分解乳糖的酵素。</div><div><span class="lt lt2">考試重心</span>三個結構基因、阻遏蛋白與誘導物、CAP–cAMP、葡萄糖效應、四種情況總表。</div></div>
+  <div class="oneline">lac 操縱組含 lacZ（β-半乳糖苷酶）、lacY（通透酶）、lacA（轉乙醯酶）。lacI 產生阻遏蛋白，平時結合操作子擋住轉錄（負調控）；有乳糖時，異乳糖（allolactose）結合阻遏蛋白使其離開（誘導）。葡萄糖缺乏時 cAMP 升高，CAP–cAMP 結合啟動子上游、幫聚合酶結合（正調控）。所以只有「有乳糖、無葡萄糖」時才高量表現。</div>
+
+<h3 id="s3a">操縱組的構造</h3>
+  <figure class="pic"><svg viewBox="0 0 480 110" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="11" text-anchor="middle">
+      <line x1="10" y1="40" x2="470" y2="40" stroke="#9ca3af" stroke-width="2"/>
+      <rect x="15" y="30" width="60" height="20" fill="#e5e7eb" stroke="#4b5563"/><text x="45" y="44">lacI</text>
+      <text x="45" y="68" font-size="10">自己的啟動子</text><text x="45" y="82" font-size="10">一直少量表現</text>
+      <rect x="110" y="30" width="44" height="20" fill="#ede9fe" stroke="#7c3aed"/><text x="132" y="44">CAP</text>
+      <rect x="154" y="30" width="44" height="20" fill="#fde68a" stroke="#b45309"/><text x="176" y="44">P</text>
+      <rect x="198" y="30" width="40" height="20" fill="#fecdd3" stroke="#be123c"/><text x="218" y="44">O</text>
+      <rect x="238" y="30" width="110" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="293" y="44">lacZ</text>
+      <rect x="348" y="30" width="60" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="378" y="44">lacY</text>
+      <rect x="408" y="30" width="50" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="433" y="44">lacA</text>
+      <text x="293" y="68" font-size="10">β-半乳糖苷酶</text><text x="378" y="68" font-size="10">通透酶</text><text x="433" y="68" font-size="10">轉乙醯酶</text>
+      <text x="293" y="82" font-size="10">乳糖→葡萄糖＋半乳糖</text><text x="378" y="82" font-size="10">把乳糖運進來</text>
+      <text x="240" y="104" fill="#4b5563">lacZYA 轉錄成一條多順反子 mRNA</text>
+    </g></svg><figcaption>圖 3-4　lac 操縱組。P＝啟動子、O＝操作子。</figcaption></figure>
+  <p class="core"><b>lacZ</b> 的 β-半乳糖苷酶把乳糖水解成葡萄糖＋半乳糖，也會把一部分乳糖轉成<b>異乳糖</b>（allolactose）——真正的誘導物。<b>lacI</b> 不在操縱組裡，有自己的啟動子，一直少量製造阻遏蛋白（四聚體）。</p>
+  <div class="eg"><b class="t">營養連結：</b>細菌的 β-半乳糖苷酶和人類小腸的乳糖酶（lactase）做同一件事：把乳糖切成葡萄糖與半乳糖。乳糖不耐的人吃乳製品時，未消化的乳糖到大腸被細菌發酵，產氣、腹脹 <span class="add">補充</span>。</div>
+
+<h3 id="s3b">負調控：阻遏蛋白與誘導物</h3>
+  <p class="core"><b>沒有乳糖</b>：阻遏蛋白結合<b>操作子</b> → RNA 聚合酶無法前進 → 關。<b>有乳糖</b>：異乳糖結合阻遏蛋白、使它變構而離開操作子 → 開。這叫<b>負向可誘導</b>系統。</p>
+  <p>實驗室常用 <b>IPTG</b>（異丙基硫代半乳糖苷）當誘導物：它能結合阻遏蛋白，但<b>不會被 β-半乳糖苷酶分解</b>，所以效果穩定不消失。附錄的蛋白表現與藍白篩選（X-gal 被切後變藍）都用這套。</p>
+
+<h3 id="s3c">正調控：CAP–cAMP 與葡萄糖效應</h3>
+  <p class="core">葡萄糖是細菌最愛的碳源。<b>葡萄糖少</b> → 細胞內 <b>cAMP 升高</b> → cAMP 與 <b>CAP</b>（又稱 CRP）結合 → CAP–cAMP 結合啟動子上游、使 DNA 彎折並幫助 RNA 聚合酶結合 → 轉錄大增。<b>葡萄糖多</b> → cAMP 低 → CAP 不結合 → 即使有乳糖也只少量轉錄。這種「有葡萄糖時先不用其他糖」的現象稱<b>異化代謝物抑制</b>（catabolite repression）或葡萄糖效應。</p>
+  <figure class="pic"><svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="11">
+      <line x1="50" y1="130" x2="460" y2="130" stroke="#374151"/><line x1="50" y1="130" x2="50" y2="20" stroke="#374151"/>
+      <text x="14" y="80" transform="rotate(-90 14 80)" text-anchor="middle">菌量（對數）</text>
+      <text x="255" y="152" text-anchor="middle">時間</text>
+      <path d="M50 120 C110 110 150 80 200 70 L250 70 C300 66 360 40 450 26" fill="none" stroke="#2563eb" stroke-width="3"/>
+      <text x="110" y="70" fill="#2563eb">① 先用葡萄糖</text>
+      <text x="200" y="100" fill="#b45309">② 停滯期：</text><text x="200" y="114" fill="#b45309">誘導 lac 酵素</text>
+      <text x="330" y="80" fill="#2563eb">③ 再用乳糖</text>
+    </g></svg><figcaption>圖 3-5　二次生長（diauxic growth）：培養基同時有葡萄糖與乳糖時，細菌先用完葡萄糖，停一下才開始用乳糖。</figcaption></figure>
+
+<h3 id="s3d">突變株與四種情況總表</h3>
+  <div class="tblwrap"><table>
+    <tr><th>葡萄糖</th><th>乳糖</th><th>阻遏蛋白</th><th>CAP–cAMP</th><th>lac 轉錄</th></tr>
+    <tr><td>有</td><td>無</td><td>結合操作子</td><td>不結合</td><td><b>關</b></td></tr>
+    <tr><td>無</td><td>無</td><td>結合操作子</td><td>結合</td><td><b>關</b></td></tr>
+    <tr><td>有</td><td>有</td><td>離開</td><td>不結合</td><td>低量</td></tr>
+    <tr><td><b>無</b></td><td><b>有</b></td><td><b>離開</b></td><td><b>結合</b></td><td><b>高量（全開）</b></td></tr>
+  </table></div>
+  <div class="mn"><b class="t">口訣</b>「<b>阻遏管乳糖、CAP 管葡萄糖</b>」：有乳糖才拆掉煞車，沒葡萄糖才踩下油門；兩個條件都滿足才全速。</div>
+  <div class="tblwrap"><table>
+    <tr><th>突變</th><th>結果</th><th>說明</th></tr>
+    <tr><td><b>lacI⁻</b>（阻遏蛋白失效）</td><td>構成性表現</td><td>加入正常 lacI⁺ 可恢復調控（阻遏蛋白可擴散，<b>trans</b> 作用）</td></tr>
+    <tr><td><b>Oᶜ</b>（操作子突變）</td><td>構成性表現</td><td>只影響同一條 DNA 上的基因（<b>cis</b> 作用）</td></tr>
+    <tr><td><b>lacIˢ</b>（超級阻遏）</td><td>無法誘導</td><td>阻遏蛋白不能結合誘導物</td></tr>
+  </table></div>
+  <div class="warn"><b class="t">易錯：</b>誘導物是<b>異乳糖</b>，不是乳糖本身；誘導物結合的是<b>阻遏蛋白</b>，不是操作子。cAMP 是在葡萄糖<b>缺乏</b>時升高。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>lacZ β-半乳糖苷酶、lacY 通透酶、lacA 轉乙醯酶；lacI 阻遏蛋白。</li>
+    <li>負調控：無乳糖時阻遏蛋白結合操作子；異乳糖（或 IPTG）誘導。</li>
+    <li>正調控：葡萄糖少 → cAMP↑ → CAP–cAMP 促進轉錄。</li>
+    <li>無葡萄糖＋有乳糖才全開；二次生長曲線。</li>
+    <li>lacI⁻ 為 trans、Oᶜ 為 cis。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 3-4 ============ -->
+<section class="sec det" id="s4">
+  <h2><span class="no">3-4</span>操縱組調控機制的多樣性</h2>
+  <div class="en">Diversity of Operon Regulation</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>和 lac 相反的「可抑制型」操縱組，以及第二層的衰減作用。</div><div><span class="lt lt2">名詞先分清</span><b>輔阻遏物</b>（corepressor）＝讓阻遏蛋白變成有活性的小分子（色胺酸）。</div></div>
+  <div class="oneline">色胺酸（trp）操縱組負責合成色胺酸，平常開著。色胺酸多時，色胺酸作為輔阻遏物與 trpR 阻遏蛋白結合，使其能結合操作子而關閉（負向可抑制）。第二層是衰減作用：前導序列上有兩個 Trp 密碼，核糖體走得快（Trp 足夠）時前導 RNA 形成 3:4 終止髮夾，轉錄提早停止；Trp 不足時核糖體卡住，形成 2:3 反終止結構，轉錄繼續。</div>
+
+<h3 id="s4a">色胺酸操縱組：可抑制型</h3>
+  <p class="core">結構基因 <b>trpE、D、C、B、A</b> 編碼合成色胺酸的酵素。阻遏蛋白（trpR 產物）單獨時<b>沒有活性</b>（脫輔阻遏蛋白 aporepressor）；色胺酸多時，<b>色胺酸結合阻遏蛋白</b>使其有活性 → 結合操作子 → 關閉。產物多了就停止生產，是典型的<b>負回饋</b>。</p>
+  <div class="tblwrap"><table>
+    <tr><th></th><th>lac 操縱組</th><th>trp 操縱組</th></tr>
+    <tr><td>類型</td><td>可誘導（分解代謝）</td><td>可抑制（合成代謝）</td></tr>
+    <tr><td>平常狀態</td><td>關</td><td>開</td></tr>
+    <tr><td>小分子</td><td>異乳糖＝<b>誘導物</b>，使阻遏蛋白<b>失活</b></td><td>色胺酸＝<b>輔阻遏物</b>，使阻遏蛋白<b>活化</b></td></tr>
+    <tr><td>第二層調控</td><td>CAP–cAMP（正調控）</td><td>衰減作用</td></tr>
+  </table></div>
+  <div class="warn"><b class="t">易錯（他類考試常考）：</b>「沒有活性的阻遏蛋白會關掉可抑制型操縱組」錯——trp 系統中阻遏蛋白要<b>有活性</b>（結合色胺酸）才會關；無活性時操縱組是開的。</div>
+
+<h3 id="s4b">衰減作用（attenuation）</h3>
+  <p class="core">trp mRNA 開頭有一段<b>前導序列</b>（trpL），編碼一個 14 個胺基酸的前導胜肽，其中有<b>兩個相鄰的 Trp 密碼</b>；前導 RNA 有 1、2、3、4 四個區段可互相配對。</p>
+  <figure class="pic"><svg viewBox="0 0 480 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="11">
+      <text x="10" y="18" font-weight="bold" fill="#be123c">Trp 足夠：核糖體快速通過區段 1、2</text>
+      <circle cx="60" cy="58" r="20" fill="#fde68a" stroke="#b45309"/><text x="60" y="62" text-anchor="middle">核糖體</text>
+      <path d="M90 90 h40 v-26 q0 -20 16 -20 q16 0 16 20 v26 h80" fill="none" stroke="#7c3aed" stroke-width="3"/>
+      <text x="146" y="78" text-anchor="middle">3:4</text><text x="210" y="106">UUUU → <tspan fill="#be123c" font-weight="bold">轉錄提早終止</tspan></text>
+      <text x="260" y="18" font-weight="bold" fill="#15803d">Trp 缺乏：核糖體卡在 Trp 密碼（區段 1）</text>
+      <circle cx="290" cy="128" r="18" fill="#fde68a" stroke="#b45309"/><text x="290" y="132" text-anchor="middle" font-size="10">卡住</text>
+      <path d="M312 150 h20 v-30 q0 -20 16 -20 q16 0 16 20 v30 h90" fill="none" stroke="#15803d" stroke-width="3"/>
+      <text x="348" y="140" text-anchor="middle">2:3</text>
+      <text x="300" y="166" fill="#15803d" font-weight="bold">3:4 無法形成 → 繼續轉錄 trpEDCBA</text>
+    </g></svg><figcaption>圖 3-6　衰減作用：靠「核糖體走多快」決定前導 RNA 摺成終止子或反終止子。</figcaption></figure>
+  <p>這個機制只有在<b>轉錄與轉譯同時進行</b>的細菌才行得通（3-2）。阻遏作用大約可把表現降低 70 倍，衰減作用再多調約 10 倍，兩者合起來讓細菌精準控制色胺酸合成 <span class="add">補充</span>。</p>
+  <div class="eg"><b class="t">其他型式：</b>阿拉伯糖（ara）操縱組的 AraC 蛋白同時當阻遏蛋白與活化子：沒有阿拉伯糖時讓 DNA 形成環而關閉，有阿拉伯糖時改變構形去活化轉錄——正調控的例子。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>trp：可抑制、平常開；色胺酸＝輔阻遏物，使阻遏蛋白活化。</li>
+    <li>衰減：前導序列兩個 Trp 密碼；Trp 足 → 3:4 終止；Trp 缺 → 2:3 反終止。</li>
+    <li>lac 可誘導（分解代謝）vs trp 可抑制（合成代謝）。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 3-5 ============ -->
+<section class="sec det" id="s5a">
+  <h2><span class="no">3-5</span>適應環境的基因調控系統</h2>
+  <div class="en">Global Regulatory Systems</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>面對高溫、缺胺基酸、DNA 損傷、滲透壓改變時，細菌一次調整一大群基因的方法。</div></div>
+  <div class="oneline">細菌用全面性系統應付壓力：更換 σ 因子（熱休克時 σ³² 開啟伴護蛋白基因）、二元調控系統（膜上感應激酶把磷酸傳給反應調節蛋白，如 EnvZ/OmpR 感應滲透壓）、嚴格反應（缺胺基酸時 RelA 產生 ppGpp，減少 rRNA、tRNA 合成）、SOS 反應（DNA 損傷時 RecA 促使 LexA 自我切割，第 11 章）。</div>
+  <div class="tblwrap"><table>
+    <tr><th>系統</th><th>訊號</th><th>機制</th><th>結果</th></tr>
+    <tr><td><b>熱休克反應</b></td><td>高溫</td><td>σ³² 增加，辨認熱休克啟動子</td><td>做伴護蛋白（DnaK、GroEL，第 9 章）與蛋白酶</td></tr>
+    <tr><td><b>二元調控系統</b></td><td>滲透壓、磷酸鹽等</td><td>感應激酶自我磷酸化 → 磷酸轉給反應調節蛋白 → 結合 DNA</td><td>例：EnvZ/OmpR 調整外膜孔蛋白</td></tr>
+    <tr><td><b>嚴格反應</b></td><td>缺胺基酸（空的 tRNA 進 A 位）</td><td>RelA 產生 <b>ppGpp</b></td><td>停止合成 rRNA、tRNA，省資源</td></tr>
+    <tr><td><b>SOS 反應</b></td><td>DNA 損傷</td><td>RecA 活化 → LexA 自我切割</td><td>開啟修補基因（第 11 章）</td></tr>
+  </table></div>
+  <div class="bridge">SOS 反應也和第 4 章有關：λ 噬菌體的 cI 阻遏蛋白同樣會在 RecA 活化後自我切割，使原噬菌體「醒來」進入溶菌期。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>換 σ 因子：σ³² 熱休克。</li>
+    <li>二元系統：感應激酶＋反應調節蛋白（磷酸傳遞）。</li>
+    <li>嚴格反應：ppGpp、減少 rRNA；SOS：RecA、LexA。</li>
+  </ul></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2>考試關聯</h2>
+  <div class="en">Exam relevance</div>
+  <div class="tblwrap"><table>
+    <tr><th>主題</th><th>出現在哪裡</th><th>重要度</th></tr>
+    <tr><td>σ 因子、全酶 vs 核心酶</td><td>老師習作單元 5（第 23–26 題）</td><td><span class="stars">★★★</span></td></tr>
+    <tr><td>內在終止子（GC 髮夾＋U 串）</td><td>老師習作單元 5（第 34 題）</td><td><span class="stars">★★</span></td></tr>
+    <tr><td>Pribnow box 是原核元件</td><td>老師習作單元 4、5</td><td><span class="stars">★★</span></td></tr>
+    <tr><td>SOS：RecA、LexA</td><td>老師習作單元 3（第 41 題）</td><td><span class="stars">★★</span></td></tr>
+    <tr><td>lac／trp 操縱組</td><td>老師未教；學士後西醫、研究所生化等考試常見</td><td><span class="stars">★</span>（本課程）</td></tr>
+  </table></div>
+  <p class="note">老師講義沒有乳糖操縱組；營養師國考出題比例我無法確認。若時間有限，先讀 3-2 與表中有習作題的部分。</p>
+</section>
+
+<section class="sec" id="s6">
+  <h2>本章重點整理</h2>
+  <div class="en">Summary</div>
+  <div class="tblwrap"><table>
+    <tr><th>主題</th><th>一定要記</th></tr>
+    <tr><td>原核啟動子</td><td>−35 TTGACA、−10 TATAAT（Pribnow），σ 辨認</td></tr>
+    <tr><td>RNA 聚合酶</td><td>α₂ββ′ω＋σ；利福平抑制 β</td></tr>
+    <tr><td>終止</td><td>內在：GC 髮夾＋U 串；ρ：rut、ATP 解旋酶</td></tr>
+    <tr><td>lac 操縱組</td><td>Z、Y、A；lacI 阻遏；異乳糖／IPTG 誘導；CAP–cAMP；無葡萄糖＋有乳糖才全開</td></tr>
+    <tr><td>trp 操縱組</td><td>可抑制；色胺酸＝輔阻遏物；衰減作用 2:3 vs 3:4</td></tr>
+    <tr><td>全面性系統</td><td>σ³²、二元系統、ppGpp 嚴格反應、SOS</td></tr>
+  </table></div>
+  <h3>讀完請自我檢查：我能不能……</h3>
+  <ul class="dots">
+    <li>□ 說出 lac 操縱組四種糖類組合下的開關狀態？</li>
+    <li>□ 解釋為什麼 lacI⁻ 是 trans、Oᶜ 是 cis？</li>
+    <li>□ 比較誘導物與輔阻遏物？</li>
+    <li>□ 用前導序列解釋衰減作用？</li>
+  </ul>
+</section>
+
+<section class="sec" id="s7">
+  <h2>自我檢測</h2>
+  <div class="en">Self-check — 依一般教科書內容出題（補充）</div>
+  <div id="quiz"></div>
+  <div class="score" id="score"></div>
+</section>
+</main>
+<a class="top" href="#top" aria-label="回到頂端">↑</a>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 3 章導讀｜本章老師未授課，內容依一般教科書整理（補充）；請以課本與老師上課內容為準</footer>
+<script>
+const Q = [
+ {q:"原核 RNA 聚合酶中負責辨認啟動子的是？",o:["α","β","β′","σ"],a:3,
+  e:"<b>σ 因子</b>辨認 −35 與 −10 區，起始後離開。"},
+ {q:"大腸桿菌啟動子 −10 區的共識序列是？",o:["TTGACA","TATAAT","TATAAA","GGGCGG"],a:1,
+  e:"−10＝Pribnow box <b>TATAAT</b>；−35 是 TTGACA；TATAAA 是真核 TATA 盒。"},
+ {q:"lac 操縱組真正的誘導物是？",o:["葡萄糖","乳糖","異乳糖","cAMP"],a:2,
+  e:"β-半乳糖苷酶把部分乳糖轉成<b>異乳糖</b>，它結合阻遏蛋白使其離開操作子。"},
+ {q:"下列哪一種情況 lac 操縱組轉錄量最高？",o:["有葡萄糖、無乳糖","有葡萄糖、有乳糖","無葡萄糖、無乳糖","無葡萄糖、有乳糖"],a:3,
+  e:"要阻遏蛋白離開（有乳糖）<b>且</b> CAP–cAMP 結合（無葡萄糖）。"},
+ {q:"葡萄糖缺乏時，細菌細胞內何者會升高而促進 lac 轉錄？",o:["cAMP","cGMP","ppGpp","IPTG"],a:0,
+  e:"葡萄糖少 → <b>cAMP</b>↑ → CAP–cAMP 結合 CAP 位，幫助 RNA 聚合酶。"},
+ {q:"lac 操作子突變（Oᶜ）造成構成性表現，此效應屬於？",o:["trans 作用，可被正常基因互補","cis 作用，只影響同一條 DNA 上的基因","只影響 lacI","使阻遏蛋白無法製造"],a:1,
+  e:"操作子是 DNA 上的位置，只能影響<b>同一條</b> DNA（cis）。"},
+ {q:"關於色胺酸操縱組，何者正確？",o:["屬可誘導型","色胺酸是輔阻遏物，使阻遏蛋白有活性","色胺酸缺乏時轉錄提早終止","無活性的阻遏蛋白會關閉操縱組"],a:1,
+  e:"trp 是可抑制型；色胺酸多時結合阻遏蛋白使其活化而關閉。Trp 缺乏時反而繼續轉錄。"},
+ {q:"衰減作用中，色胺酸充足時前導 RNA 會形成哪種結構？",o:["1:2 配對","2:3 反終止結構","3:4 終止髮夾","不形成任何結構"],a:2,
+  e:"核糖體快速通過，區段 3、4 配對成終止子，轉錄提早停止。"},
+ {q:"原核內在（ρ 非依賴）終止子的特徵是？",o:["需要 ρ 蛋白與 ATP","GC 富集髮夾後接一串 U","AAUAAA 序列","TATA box"],a:1,
+  e:"GC 髮夾讓聚合酶停頓，後面 A–U 配對太弱，RNA 脫落。"},
+ {q:"細菌缺乏胺基酸時產生 ppGpp、減少 rRNA 合成，稱為？",o:["SOS 反應","熱休克反應","嚴格反應","衰減作用"],a:2,
+  e:"嚴格反應（stringent response）由 RelA 產生 ppGpp。"}
+];
+</script>
+<script>var CH_NO="03",CH_TITLE="第 3 章",D=[],SECN={};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
+<script src="bk_core.js"></script>
+</body>
+</html>
