@@ -1,68 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>分生導讀</title>
-<meta name="description" content="分子生物學導讀與習作練習">
-<style>
-:root{--bg:#f3f6f4;--card:#fff;--ink:#17231f;--muted:#5b6b65;--line:#d6e0db;
-  --teal:#0f766e;--teal-soft:#e3f2ef;--blue:#0f5e8c;--blue-soft:#dcebf5;
-  --f:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1517;--card:#172025;--ink:#e7eef2;--muted:#9fb0b8;--line:#2a3a40;
-  --teal:#5ec9b8;--teal-soft:#15302c;--blue:#6cb8e6;--blue-soft:#18303e;color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.6;
-  display:flex;flex-direction:column}
-header{background:linear-gradient(135deg,#0f766e,#1d4ed8);color:#fff;padding:36px 20px 30px}
-.wrap{max-width:560px;margin:0 auto;width:100%}
-.book{font-size:14px;opacity:.9}
-h1{font-size:28px;line-height:1.3;margin:6px 0 6px;letter-spacing:.02em}
-.en{font-size:14px;opacity:.85}
-main{flex:1;padding:22px 16px 32px}
-.pick{font-size:15px;color:var(--muted);margin:0 0 14px}
-a.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);
-  border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-bottom:14px;
-  transition:transform .12s ease, box-shadow .12s ease}
-a.card:active{transform:scale(.98)}
-@media (hover:hover){a.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.08);transform:translateY(-2px)}}
-a.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.ic{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:30px}
-.guide .ic{background:var(--teal-soft)}
-.quiz .ic{background:var(--blue-soft)}
-.book .ic{background:#f3e8ff}.book .t{color:#7c3aed}
-.t{font-size:20px;font-weight:700;margin:0}
-.guide .t{color:var(--teal)} .quiz .t{color:var(--blue)}
-.d{font-size:14px;color:var(--muted);margin:2px 0 0}
-.go{margin-left:auto;font-size:22px;color:var(--muted)}
-.tip{font-size:13px;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:8px}
-footer{font-size:12px;color:var(--muted);text-align:center;padding:0 16px 20px}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-  <h1>分生導讀</h1>
-  <div class="en">Nutritional Molecular Biology</div>
-</div></header>
-<main><div class="wrap">
-  <p class="pick">要讀筆記還是練題目？兩種導讀的老師講義內容相同，課本版另外補上老師沒教的第 2～4 章。</p>
-  <a class="card book" href="book/">
-    <span class="ic" aria-hidden="true">📚</span>
-    <span><p class="t">課本章節版導讀</p><p class="d">依曾哲明《分子生物學》12 章＋附錄排列</p></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-  <a class="card guide" href="guide/">
-    <span class="ic" aria-hidden="true">📖</span>
-    <span><p class="t">老師講義版導讀</p><p class="d">依老師第 1～10 講的簡報順序</p></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-  <a class="card quiz" href="quiz/">
-    <span class="ic" aria-hidden="true">✎</span>
-    <span><p class="t">習作練習題庫</p><p class="d">單元 1～10 共 539 題，每題附詳解</p></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-  <div class="tip">小提醒：作答進度存在這支手機的瀏覽器裡，換手機或清除瀏覽資料會重新開始。標「⚠ 需確認」的題目請以老師答案為準。</div>
-</div></main>
-<footer>依老師講義與習作整理，講義以外的內容標示「補充」</footer>
-</body>
-</html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分子生物學 課本章節版導讀</title><link rel="stylesheet" href="mb.css">
+<style>.chl a{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin:10px 0;color:#1f2937;text-decoration:none}
+.chl .n{background:#0f5e8c;color:#fff;border-radius:8px;min-width:36px;text-align:center;font-weight:700;padding:0 4px}.chl .p{margin-left:auto;color:#6b7280;font-size:13px;white-space:nowrap}
+.chl .p.add{color:#b45309}.chl .p.app{color:#7c3aed}
+.home{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}.home a{color:inherit}</style></head>
+<body><header><div class="book">分子生物學（曾哲明 第 2 版）・ 營養分子生物學（課堂講義）</div><h1>課本章節版導讀</h1><div class="en">Molecular Biology — Study Guide in Textbook Order</div>
+<div class="home"><a href="../">⌂ 首頁</a><a href="../guide/">📖 老師講義版</a><a href="../quiz/">✎ 習作練習</a></div></header>
+<main>
+<div class="note">依<b>曾哲明《分子生物學》第 2 版</b>的 12 章順序排列。老師 10 講的內容都已依課本章節歸位（每章標示對應的老師講次），講義頁碼 <span class="src">S12</span>、🔗 銜接說明、📝 習作出題分析都保留。<br>
+<b>學習工具</b>（和營養學導讀相同）：名詞點一下有小卡、英文旁 🔊 可聽發音、右上角 🎧 可整章聽讀；有對應的小節最後附 <b>111～115 年營養師國考《生理學與生物化學》題</b>（共 42 題，選完才出現解析），章末可做測驗、記錄成績。<br><b>第 2、3、4 章</b>老師沒有教，依一般教科書整理，整章標示為補充；<b>附錄</b>是老師第 10 講的生物技術，另加網路資料補充（CRISPR、台灣基改標示）。</div>
+<div class="chl"><a href="bk_confuse.html" style="border-color:#f59e0b;background:#fffbeb"><span class="n" style="background:#b45309">🔀</span><span><b>易混淆觀念總整理</b><br><small>全書 37 組容易搞混的觀念，附考過的題目</small></span><span class="p add">考前必看</span></a></div>
+<div class="chl" id="chl"></div>
+<div class="sum"><b class="t">課本的順序怎麼走</b><ul>
+<li><b>第 1、2 章</b>認識分子與基因體 → <b>第 3、4 章</b>細菌與噬菌體的基因調控（補充）。</li>
+<li><b>第 5～9 章</b>真核的中心法則：轉錄 → 轉錄調控 → RNA 加工 → 轉譯 → 蛋白質修飾與運送。</li>
+<li><b>第 10～12 章</b>DNA 本身：複製 → 突變與修補 → 重組與轉位。</li>
+<li><b>附錄</b>把上面學到的分子工具拿來做實驗與應用。</li>
+</ul></div>
+<div class="tblwrap"><table><tr><th>老師講次</th><th>課本章節</th></tr>
+<tr><td>第 1 講 核酸分子的結構</td><td>第 1 章</td></tr><tr><td>第 2 講 DNA 複製</td><td>第 10 章</td></tr>
+<tr><td>第 3 講 突變與修補</td><td>第 11 章</td></tr><tr><td>第 4 講 重組與轉位</td><td>第 12 章</td></tr>
+<tr><td>第 5～9 講</td><td>第 5～9 章（同號）</td></tr><tr><td>第 10 講 生物技術</td><td>附錄</td></tr>
+<tr><td>（老師未教）</td><td>第 2、3、4 章</td></tr></table></div>
+</main>
+<script src="bk_core.js"></script>
+<script>
+const SRC={1:"第 1 講",2:"補充",3:"補充",4:"補充",5:"第 5 講",6:"第 6 講",7:"第 7 講",8:"第 8 講",9:"第 9 講",10:"第 2 講",11:"第 3 講",12:"第 4 講",13:"第 10 講＋網路補充"};
+document.getElementById('chl').innerHTML=FOX_CH.map((t,i)=>{const k=i+1,f=`bk_ch${String(k).padStart(2,'0')}.html`;
+ const cls=[2,3,4].includes(k)?'add':(k===13?'app':'');
+ return `<a href="${f}"><span class="n">${k===13?'附':k}</span><span>${t.replace('（老師第 10 講）','')}</span><span class="p ${cls}">${SRC[k]==='補充'?'老師未教・補充':'老師'+SRC[k]}</span></a>`}).join('');
+</script></body></html>

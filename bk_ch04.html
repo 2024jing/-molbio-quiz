@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分子生物學 課本章節版｜第 4 章 噬菌體的基因調控</title>
+<link rel="stylesheet" href="mb.css"><link rel="stylesheet" href="mb_study.css">
+</head>
+<body id="top" data-ch="4">
+<header>
+  <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
+  <h1>第 4 章　噬菌體的基因調控</h1>
+  <div class="en">Chapter 4 Gene Regulation in Bacteriophage λ ・ 老師講義未單獨教授（本章為補充）</div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><a href="index.html">全部章節</a><a class="cflink" href="bk_confuse.html">🔀 易混淆</a><a href="#s0">本章地圖</a></div>
+</header>
+<div class="modebar"><span>閱讀模式</span>
+  <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
+  <button id="mFull" onclick="setMode('full')">完整</button>
+</div>
+<main>
+<div class="briefhint">精簡模式只顯示每段的灰框重點；想看說明、例子與圖，按各節的「展開本節詳細內文」，或切到「完整」。</div>
+<div class="note"><b>本章說明：</b>老師第 4 講（本書第 12 章）在「位置專一性重組」用 λ 噬菌體當例子，其他 λ 的基因調控老師沒有教。以下依<b>一般分子生物學教科書</b>整理，<b>整章屬 <span class="add">補充</span></b>，小節對照課本目錄 4-1～4-4。</div>
+<nav class="toc">
+  <b>本章目錄</b>
+  <a href="#s0">本章地圖：λ 的「二選一」</a>
+  <a href="#s1">4-1 λ 噬菌體生活史</a>
+  <a href="#s2">4-2 溶菌期的基因調控</a>
+  <a class="sub" href="#s2a">三波基因與兩個啟動子</a>
+  <a class="sub" href="#s2b">N 與 Q 的反終止作用</a>
+  <a href="#s3">4-3 潛溶期的基因調控</a>
+  <a class="sub" href="#s3a">cII 決定走哪條路</a>
+  <a class="sub" href="#s3b">cI 與 Cro 的基因開關</a>
+  <a href="#s4">4-4 基因體的整合與誘發</a>
+  <a href="#s5">考試關聯</a>
+  <a href="#s6">本章重點整理</a>
+  <a href="#s7">自我檢測（互動）</a>
+</nav>
+
+<section class="sec" id="s0">
+  <h2>本章地圖：λ 的「二選一」</h2>
+  <div class="en">Big picture</div>
+  <div class="lead"><b>破題</b>　λ 噬菌體感染大腸桿菌後要做一個決定：<span class="key">馬上複製、把細菌撐破（溶菌期），或是把自己的 DNA 插進細菌染色體、安靜地跟著細菌一起分裂（潛溶期）。</span>這個決定由兩個互相抑制的蛋白質 <b>cI</b> 與 <b>Cro</b> 決定，是生物學上最經典的「基因開關」。</div>
+  <figure class="pic"><svg viewBox="0 0 480 200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#374151"/></marker></defs>
+    <g font-size="12" text-anchor="middle">
+      <rect x="170" y="8" width="140" height="38" rx="10" fill="#eff6ff" stroke="#2563eb"/><text x="240" y="24">λ 注入線狀 DNA</text><text x="240" y="40" font-size="11">cos 端黏合成環</text>
+      <path d="M220 46 L110 84" stroke="#374151" stroke-width="2" marker-end="url(#a4)"/><path d="M260 46 L370 84" stroke="#374151" stroke-width="2" marker-end="url(#a4)"/>
+      <rect x="20" y="86" width="180" height="56" rx="10" fill="#fff1f2" stroke="#be123c"/><text x="110" y="106" font-weight="bold" fill="#be123c">溶菌期（4-2）</text><text x="110" y="124" font-size="11">Cro 占優勢</text><text x="110" y="138" font-size="11">複製、組裝、裂解細菌</text>
+      <rect x="280" y="86" width="180" height="56" rx="10" fill="#f0fdf4" stroke="#15803d"/><text x="370" y="106" font-weight="bold" fill="#15803d">潛溶期（4-3）</text><text x="370" y="124" font-size="11">cI 占優勢</text><text x="370" y="138" font-size="11">整合成原噬菌體（4-4）</text>
+      <path d="M300 142 C260 180 200 180 160 146" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#a4)"/>
+      <text x="230" y="194" fill="#b45309" font-size="11">DNA 損傷（紫外線）→ 誘發（4-4）</text>
+    </g></svg><figcaption>圖 4-1　λ 噬菌體的兩條路。</figcaption></figure>
+  <div class="bridge">這一章把前面幾章的觀念串在一起：σ 與啟動子（第 3 章）、阻遏蛋白結合操作子（第 3 章）、轉錄終止與反終止（第 3 章）、位置專一性重組（第 12 章）、SOS 反應的 RecA（第 11 章）。λ 也是附錄重組 DNA 技術的重要載體。</div>
+</section>
+
+<!-- ============ 4-1 ============ -->
+<section class="sec det" id="s1">
+  <h2><span class="no">4-1</span>λ 噬菌體生活史</h2>
+  <div class="en">Life Cycle of Phage λ</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>λ 的構造、感染方式與兩種生活週期。</div><div><span class="lt lt2">名詞先分清</span><b>烈性噬菌體</b>只會溶菌（如 T4）；<b>溫和噬菌體</b>可選擇溶菌或潛溶（如 λ）。</div></div>
+  <div class="oneline">λ 是感染大腸桿菌的溫和噬菌體，基因體為約 48.5 kb 的線狀雙股 DNA，兩端各有 12 個核苷酸的單股黏性末端（cos）。注入後 cos 端配對、連接成環。之後走溶菌期（產生約 100 個子代、裂解細菌）或潛溶期（整合進細菌染色體成為原噬菌體，並使細菌對同種噬菌體免疫）。</div>
+  <p class="core">λ 由頭部（裝 DNA）與尾部構成，尾部吸附在大腸桿菌外膜的 LamB 蛋白（麥芽糖通道）上，把 DNA 注入。DNA 兩端的 <b>cos 位</b>是互補的單股突出，進入細胞後互相配對，再由宿主 DNA 連接酶封成<b>環狀</b>。</p>
+  <div class="tblwrap"><table>
+    <tr><th></th><th>溶菌期（lytic）</th><th>潛溶期（lysogenic）</th></tr>
+    <tr><td>λ DNA</td><td>大量複製</td><td>插入細菌染色體（<b>原噬菌體</b> prophage）</td></tr>
+    <tr><td>主要蛋白</td><td>Cro</td><td>cI 阻遏蛋白</td></tr>
+    <tr><td>細菌命運</td><td>約 1 小時內裂解，釋出約 100 個子代</td><td>存活，隨細胞分裂傳下去（<b>溶原菌</b>）</td></tr>
+    <tr><td>特點</td><td>—</td><td><b>免疫性</b>：cI 會關掉再感染進來的 λ</td></tr>
+  </table></div>
+  <div class="eg"><b class="t">比喻：</b>溶菌期像「馬上搶劫就走」，潛溶期像「臥底住下來」，等到宿主快不行了（DNA 損傷）再出動。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>λ：溫和噬菌體、48.5 kb 線狀 dsDNA、cos 黏性端成環。</li>
+    <li>溶菌期：複製、裂解；潛溶期：原噬菌體、免疫性。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 4-2 ============ -->
+<section class="sec det" id="s2">
+  <h2><span class="no">4-2</span>溶菌期的基因調控</h2>
+  <div class="en">Regulation of the Lytic Cycle</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>λ 的基因如何分三波依序表現。</div><div><span class="lt lt2">核心觀念</span>λ 用<b>反終止</b>（antitermination）控制時間：前一波的蛋白讓聚合酶「無視」終止子，繼續讀到下一波基因。</div></div>
+  <div class="oneline">感染後宿主 RNA 聚合酶從 PL、PR 兩個啟動子轉錄立即早期基因 N 與 cro。N 蛋白結合 nut 位，使聚合酶越過終止子，表現延遲早期基因（cII、cIII、複製用的 O、P，以及 Q）。Q 蛋白再對晚期啟動子 PR′ 做反終止，表現頭、尾與裂解基因。</div>
+
+<h3 id="s2a">三波基因與兩個啟動子</h3>
+  <figure class="pic"><svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <defs><marker id="b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1d4ed8"/></marker></defs>
+    <g font-size="11" text-anchor="middle">
+      <line x1="10" y1="60" x2="470" y2="60" stroke="#9ca3af" stroke-width="2"/>
+      <rect x="20" y="50" width="44" height="20" fill="#e5e7eb" stroke="#4b5563"/><text x="42" y="64">int</text>
+      <rect x="64" y="50" width="40" height="20" fill="#ddd6fe" stroke="#7c3aed"/><text x="84" y="64">cIII</text>
+      <rect x="104" y="50" width="34" height="20" fill="#fde68a" stroke="#b45309"/><text x="121" y="64">N</text>
+      <rect x="146" y="50" width="34" height="20" fill="#bbf7d0" stroke="#15803d"/><text x="163" y="64">cI</text>
+      <rect x="188" y="50" width="38" height="20" fill="#fecdd3" stroke="#be123c"/><text x="207" y="64">cro</text>
+      <rect x="226" y="50" width="36" height="20" fill="#ddd6fe" stroke="#7c3aed"/><text x="244" y="64">cII</text>
+      <rect x="262" y="50" width="50" height="20" fill="#e5e7eb" stroke="#4b5563"/><text x="287" y="64">O P</text>
+      <rect x="312" y="50" width="30" height="20" fill="#fde68a" stroke="#b45309"/><text x="327" y="64">Q</text>
+      <rect x="350" y="50" width="110" height="20" fill="#bfdbfe" stroke="#1d4ed8"/><text x="405" y="64">裂解、頭、尾基因</text>
+      <path d="M182 40 L110 40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#b4)"/><text x="160" y="32" fill="#1d4ed8">PL</text>
+      <path d="M186 40 L250 40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#b4)"/><text x="200" y="32" fill="#1d4ed8">PR</text>
+      <path d="M344 40 L400 40" stroke="#1d4ed8" stroke-width="2" marker-end="url(#b4)"/><text x="355" y="32" fill="#1d4ed8">PR′</text>
+      <text x="240" y="96">① 立即早期：N、cro（宿主聚合酶直接轉錄）</text>
+      <text x="240" y="116">② 延遲早期：N 反終止 → cII、cIII、O、P、Q</text>
+      <text x="240" y="136">③ 晚期：Q 反終止 → 裂解、頭、尾</text>
+    </g></svg><figcaption>圖 4-2　λ 基因的排列與三波表現（簡化，基因間距不按比例）。</figcaption></figure>
+  <p class="core">λ 的基因<b>依功能聚集</b>：重組（int、xis）、調控（N、cI、cro、cII）、複製（O、P）、晚期（頭、尾、裂解 S、R）。PL 向左、PR 向右轉錄。</p>
+
+<h3 id="s2b">N 與 Q 的反終止作用</h3>
+  <p class="core"><b>N 蛋白</b>結合 mRNA 上的 <b>nut 位</b>（N utilization），和宿主的 Nus 蛋白一起附著在 RNA 聚合酶上，使它<b>越過終止子</b>繼續轉錄下游基因。<b>Q 蛋白</b>同理作用在晚期啟動子 PR′ 附近，讓晚期基因得以表現。</p>
+  <p>這和第 3 章的終止機制對照起來看：本來 N、cro 後面各有一個終止子，所以剛感染時只會做出 N 與 cro；有了 N 之後，終止子就「失效」了。用一個蛋白控制「要不要停」，就能精準安排先後順序。</p>
+  <div class="eg"><b class="t">複製方式：</b>早期以<b>θ 型</b>（雙向）複製，晚期改為<b>滾環式</b>複製，產生首尾相連的長串 DNA，再於 cos 位切開裝進頭部（這就是 cos 位對包裝的意義，附錄的 cosmid 載體也是利用它）<span class="add">補充</span>。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>立即早期 N、cro → 延遲早期 cII、cIII、O、P、Q → 晚期裂解、頭尾。</li>
+    <li>N（nut 位＋Nus）與 Q 是反終止蛋白。</li>
+    <li>θ 型 → 滾環複製；cos 位切開包裝。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 4-3 ============ -->
+<section class="sec det" id="s3">
+  <h2><span class="no">4-3</span>潛溶期的基因調控</h2>
+  <div class="en">Regulation of Lysogeny</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>λ 怎麼決定進入潛溶期，以及 cI 如何維持「臥底狀態」。</div><div><span class="lt lt2">考試重心</span>cII 是決策者；cI 與 Cro 在 OR 位的競爭；cI 自我調控。</div></div>
+  <div class="oneline">cII 蛋白活化 PRE（建立 cI 表現）、PI（int 表現）與 PaQ（抑制 Q）。cII 容易被宿主蛋白酶 FtsH 分解，cIII 可保護它；營養差、感染數多時 cII 較穩定，傾向潛溶。cI 阻遏蛋白結合 OR1、OR2，關閉 PR 與 PL，並活化 PRM 維持自身表現；Cro 先結合 OR3，關閉 PRM，傾向溶菌。</div>
+
+<h3 id="s3a">cII 決定走哪條路</h3>
+  <p class="core"><b>cII</b> 是轉錄活化子，打開三個啟動子：<b>PRE</b>（建立期，大量製造 cI）、<b>PI</b>（製造整合酶 Int）、<b>PaQ</b>（產生反義 RNA 抑制 Q）。cII 很不穩定，會被宿主的 <b>FtsH（HflB）蛋白酶</b>分解；<b>cIII</b> 抑制 FtsH，保護 cII。</p>
+  <div class="eg"><b class="t">什麼情況傾向潛溶期？</b>
+    <b>細菌營養差</b>：蛋白酶活性較低、cII 較穩定 → 潛溶（細菌快沒得吃，不如先住下來）。
+    <b>多個噬菌體同時感染一隻細菌</b>（感染倍數高）：cII、cIII 量多 → 潛溶（宿主不夠分，先躲起來）。
+    反之，細菌生長旺盛時傾向溶菌。</div>
+
+<h3 id="s3b">cI 與 Cro 的基因開關</h3>
+  <figure class="pic"><svg viewBox="0 0 480 190" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <g font-size="11" text-anchor="middle">
+      <line x1="40" y1="70" x2="440" y2="70" stroke="#9ca3af" stroke-width="2"/>
+      <rect x="40" y="60" width="70" height="20" fill="#bbf7d0" stroke="#15803d"/><text x="75" y="74">cI 基因</text>
+      <rect x="370" y="60" width="70" height="20" fill="#fecdd3" stroke="#be123c"/><text x="405" y="74">cro 基因</text>
+      <rect x="160" y="60" width="50" height="20" fill="#fff" stroke="#374151"/><text x="185" y="74">OR3</text>
+      <rect x="210" y="60" width="50" height="20" fill="#fff" stroke="#374151"/><text x="235" y="74">OR2</text>
+      <rect x="260" y="60" width="50" height="20" fill="#fff" stroke="#374151"/><text x="285" y="74">OR1</text>
+      <text x="140" y="52" fill="#15803d">← PRM</text><text x="335" y="52" fill="#be123c">PR →</text>
+      <text x="10" y="112" text-anchor="start" font-weight="bold" fill="#15803d">潛溶（cI 多）：</text>
+      <circle cx="285" cy="110" r="12" fill="#86efac" stroke="#15803d"/><circle cx="235" cy="110" r="12" fill="#86efac" stroke="#15803d"/>
+      <text x="260" y="140" fill="#15803d">cI 先結合 OR1、再協同結合 OR2 → 關 PR（不做 Cro）、活化 PRM（繼續做 cI）</text>
+      <text x="10" y="166" text-anchor="start" font-weight="bold" fill="#be123c">溶菌（Cro 多）：</text>
+      <circle cx="185" cy="164" r="12" fill="#fda4af" stroke="#be123c"/>
+      <text x="300" y="168" fill="#be123c">Cro 先結合 OR3 → 關 PRM（不做 cI）</text>
+    </g></svg><figcaption>圖 4-3　右側操作子 OR 的基因開關。cI 與 Cro 結合順序相反、互相壓制。</figcaption></figure>
+  <p class="core"><b>cI 阻遏蛋白</b>：親和力 OR1＞OR2＞OR3，以二聚體<b>協同</b>結合 OR1、OR2 → <b>關閉 PR</b>（以及左側 OL 關閉 PL），同時接觸聚合酶<b>活化 PRM</b>，使自己持續少量表現——<b>自我調控</b>（cI 太多時也會結合 OR3 關掉自己）。<b>Cro</b>：結合順序相反，先占 OR3 → <b>關閉 PRM</b>，cI 就做不出來 → 溶菌。</p>
+  <div class="warn"><b class="t">易錯：</b><b>PRE</b>（建立期，靠 cII）和 <b>PRM</b>（維持期，靠 cI 自己）是兩個不同的啟動子。剛開始建立潛溶要靠 cII 大量做 cI；之後 cII 消失，靠 cI 自我活化維持。</div>
+  <div class="mn"><b class="t">口訣</b>「<b>cI 由 1 往 3、Cro 由 3 往 1</b>」：cI 先坐 OR1、Cro 先坐 OR3，誰先坐滿誰贏。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>cII 活化 PRE、PI、PaQ；cIII 保護 cII 不被 FtsH 分解。</li>
+    <li>營養差、感染倍數高 → 潛溶。</li>
+    <li>cI：OR1＞OR2 協同結合，關 PR／PL、活化 PRM（自我調控）。</li>
+    <li>Cro：先結合 OR3，關 PRM → 溶菌。</li>
+  </ul></div>
+</section>
+
+<!-- ============ 4-4 ============ -->
+<section class="sec det" id="s4">
+  <h2><span class="no">4-4</span>基因體的整合與誘發</h2>
+  <div class="en">Integration and Induction</div>
+  <div class="lead"><div><span class="lt">這節要說明什麼？</span>λ DNA 怎麼插進細菌染色體、又怎麼在危急時跳出來。</div><div><span class="lt lt2">對照第 12 章</span>這就是老師第 4 講「位置專一性重組」的 λ 例子。</div></div>
+  <div class="oneline">整合是位置專一性重組：λ 的 attP（POP′）與細菌的 attB（BOB′，位於 gal 與 bio 基因之間）在共同核心序列 O 處，由整合酶 Int 與宿主 IHF 交換，形成 attL、attR。誘發：DNA 受損時 RecA 被活化，促使 cI 自我切割而失效，PL、PR 重新開啟，Int＋Xis 把 λ 切出來，進入溶菌期。</div>
+  <figure class="pic"><svg viewBox="0 0 480 170" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
+    <defs><marker id="c4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#374151"/></marker></defs>
+    <g font-size="12" text-anchor="middle">
+      <circle cx="80" cy="50" r="34" fill="none" stroke="#2563eb" stroke-width="3"/><text x="80" y="54">λ 環狀 DNA</text>
+      <rect x="104" y="20" width="44" height="18" fill="#fde68a" stroke="#b45309"/><text x="126" y="33" font-size="11">POP′</text>
+      <line x1="200" y1="40" x2="470" y2="40" stroke="#15803d" stroke-width="3"/><text x="250" y="30" fill="#15803d">gal</text><text x="420" y="30" fill="#15803d">bio</text>
+      <rect x="315" y="31" width="44" height="18" fill="#fde68a" stroke="#b45309"/><text x="337" y="44" font-size="11">BOB′</text>
+      <text x="337" y="66" font-size="11">細菌 attB</text>
+      <path d="M240 78 v28" stroke="#374151" stroke-width="2" marker-end="url(#c4)"/>
+      <text x="252" y="96" font-size="11" fill="#7c3aed" text-anchor="start">整合：Int＋IHF ／ 切離：Int＋Xis＋IHF</text>
+      <line x1="20" y1="130" x2="460" y2="130" stroke="#15803d" stroke-width="3"/>
+      <rect x="110" y="121" width="44" height="18" fill="#fde68a" stroke="#b45309"/><text x="132" y="134" font-size="11">BOP′</text>
+      <rect x="154" y="122" width="200" height="16" fill="#bfdbfe" stroke="#2563eb"/><text x="254" y="134" font-size="11">原噬菌體 λ</text>
+      <rect x="354" y="121" width="44" height="18" fill="#fde68a" stroke="#b45309"/><text x="376" y="134" font-size="11">POB′</text>
+      <text x="132" y="158" font-size="11">attL</text><text x="376" y="158" font-size="11">attR</text>
+    </g></svg><figcaption>圖 4-4　λ 整合（Campbell 模式）：O 是 λ 與細菌共有的 15 bp 核心序列。</figcaption></figure>
+  <p class="core"><b>整合</b>只需要 <b>Int</b>（整合酶）與宿主的 <b>IHF</b>；<b>切離</b>（excision）還需要 <b>Xis</b>（切離酶）。這個重組不需要 RecA、不需要長段同源，只認特定序列——所以叫<b>位置專一性重組</b>（第 12 章）。</p>
+  <p class="core"><b>誘發</b>（induction）：紫外線等造成 DNA 損傷 → <b>RecA</b> 結合單股 DNA 而活化（第 11 章 SOS）→ 促使 <b>cI 自我切割</b> → OR、OL 空出來 → PR、PL 開啟 → 做出 Xis、Int → λ 被切出 → 溶菌。這和 LexA 被切的機制相同。</p>
+  <div class="eg"><b class="t">特化型轉導：</b>λ 偶爾切錯位置，帶走旁邊的細菌 <b>gal</b> 或 <b>bio</b> 基因，感染下一隻細菌時把這些基因送過去。因為只能帶走整合位置旁的基因，所以稱<b>特化型轉導</b>；P1 等噬菌體隨機包到任何片段，則稱<b>一般型轉導</b> <span class="add">補充</span>。</div>
+  <div class="exam"><b class="t">考點</b>老師習作單元 4 第 23 題：λ 以整合酶在 attP 與 attB 兩個特定序列交換，屬<b>位置專一性重組</b>。</div>
+  <div class="sum"><b class="t">本節重點</b><ul>
+    <li>attP（POP′）× attB（BOB′，gal 與 bio 之間）→ attL、attR。</li>
+    <li>整合：Int＋IHF；切離：Int＋Xis＋IHF；不需 RecA。</li>
+    <li>誘發：DNA 損傷 → RecA 活化 → cI 自我切割 → 溶菌。</li>
+    <li>特化型轉導帶 gal／bio。</li>
+  </ul></div>
+</section>
+
+<section class="sec" id="s5">
+  <h2>考試關聯</h2>
+  <div class="en">Exam relevance</div>
+  <div class="tblwrap"><table>
+    <tr><th>主題</th><th>出現在哪裡</th><th>重要度</th></tr>
+    <tr><td>λ 整合＝位置專一性重組</td><td>老師習作單元 4（第 23 題）；老師第 4 講</td><td><span class="stars">★★★</span></td></tr>
+    <tr><td>噬菌體轉導帶入新基因</td><td>老師習作單元 4（第 24 題）</td><td><span class="stars">★★</span></td></tr>
+    <tr><td>RecA 與 SOS（cI、LexA 自我切割）</td><td>老師習作單元 3（第 41 題）</td><td><span class="stars">★★</span></td></tr>
+    <tr><td>cI／Cro 開關、N／Q 反終止</td><td>課本內容；老師未出題</td><td><span class="stars">★</span></td></tr>
+  </table></div>
+  <p class="note">老師講義只用到 λ 的整合；cI／Cro 等細節在營養師國考的出題比例我無法確認，時間有限時先讀 4-1 與 4-4。</p>
+</section>
+
+<section class="sec" id="s6">
+  <h2>本章重點整理</h2>
+  <div class="en">Summary</div>
+  <div class="tblwrap"><table>
+    <tr><th>主題</th><th>一定要記</th></tr>
+    <tr><td>λ 基本</td><td>溫和噬菌體、48.5 kb 線狀 dsDNA、cos 黏性端</td></tr>
+    <tr><td>兩條路</td><td>溶菌（Cro、裂解）vs 潛溶（cI、原噬菌體、免疫性）</td></tr>
+    <tr><td>溶菌三波</td><td>N、cro → cII、cIII、O、P、Q → 晚期；N、Q 反終止</td></tr>
+    <tr><td>決策</td><td>cII（PRE、PI、PaQ），cIII 保護 cII 免於 FtsH；營養差傾向潛溶</td></tr>
+    <tr><td>開關</td><td>cI：OR1→OR2，關 PR、活化 PRM；Cro：OR3，關 PRM</td></tr>
+    <tr><td>整合／誘發</td><td>attP×attB（Int、IHF；切離加 Xis）；DNA 損傷 → RecA → cI 自我切割</td></tr>
+  </table></div>
+  <h3>讀完請自我檢查：我能不能……</h3>
+  <ul class="dots">
+    <li>□ 比較溶菌期與潛溶期？</li>
+    <li>□ 說明 N 蛋白如何讓延遲早期基因表現？</li>
+    <li>□ 畫出 OR1–3，說明 cI 與 Cro 的競爭？</li>
+    <li>□ 說出紫外線照射溶原菌後發生的連鎖反應？</li>
+  </ul>
+</section>
+
+<section class="sec" id="s7">
+  <h2>自我檢測</h2>
+  <div class="en">Self-check — 依一般教科書內容出題（補充）</div>
+  <div id="quiz"></div>
+  <div class="score" id="score"></div>
+</section>
+</main>
+<a class="top" href="#top" aria-label="回到頂端">↑</a>
+<button class="lisfab" onclick="document.getElementById('lisBtn').click()" aria-label="從這裡開始聽讀">🎧 從這裡聽</button>
+<footer>分子生物學 課本章節版 第 4 章導讀｜本章老師未授課，內容依一般教科書整理（補充）；請以課本與老師上課內容為準</footer>
+<script>
+const Q = [
+ {q:"λ 噬菌體注入大腸桿菌後，線狀 DNA 如何變成環狀？",o:["靠端粒酶","兩端 cos 黏性末端互補配對再連接","靠同源重組","靠 RNA 引子"],a:1,
+  e:"兩端 12 nt 的單股 <b>cos</b> 末端互補，配對後由連接酶封成環。"},
+ {q:"將自身 DNA 插入宿主染色體、隨宿主分裂傳遞的噬菌體 DNA 稱為？",o:["質體","原噬菌體","轉位子","cDNA"],a:1,
+  e:"整合後的 λ 稱<b>原噬菌體</b>（prophage），帶有它的細菌叫溶原菌。"},
+ {q:"λ 噬菌體中使 RNA 聚合酶越過終止子、表現延遲早期基因的是？",o:["cI","Cro","N","Int"],a:2,
+  e:"<b>N</b> 結合 nut 位，與 Nus 蛋白一起造成反終止；晚期基因則靠 Q。"},
+ {q:"建立潛溶期時，負責活化 PRE 以大量製造 cI 的蛋白是？",o:["cII","Cro","Xis","Q"],a:0,
+  e:"<b>cII</b> 活化 PRE、PI、PaQ；它容易被 FtsH 分解，cIII 可保護它。"},
+ {q:"關於 cI 阻遏蛋白，何者正確？",o:["優先結合 OR3","會關閉 PRM","結合 OR1、OR2 關閉 PR，並活化 PRM","是溶菌期的主要蛋白"],a:2,
+  e:"cI 先結合 OR1、協同結合 OR2，關掉 PR、活化 PRM（自我調控）。Cro 才是先結合 OR3、關 PRM。"},
+ {q:"下列何種情況使 λ 較傾向進入潛溶期？",o:["細菌營養充足、快速生長","一隻細菌同時被多個 λ 感染","大量 Cro 存在","cII 被快速分解"],a:1,
+  e:"感染倍數高或營養差時 cII 較多、較穩定，傾向潛溶。"},
+ {q:"λ 整合進大腸桿菌染色體屬於哪一類重組？",o:["同源重組","位置專一性重組","轉位","非同源末端接合"],a:1,
+  e:"Int 在 attP 與 attB 的特定序列間交換，不需要 RecA。"},
+ {q:"紫外線照射溶原菌使原噬菌體被誘發，關鍵步驟是？",o:["Cro 被分解","RecA 活化促使 cI 自我切割","Int 失去活性","N 蛋白被抑制"],a:1,
+  e:"DNA 損傷 → RecA 活化 → cI 自我切割 → PR、PL 開啟 → 進入溶菌。"},
+ {q:"從原噬菌體切離（excision）比整合多需要哪個蛋白？",o:["IHF","Int","Xis","RecA"],a:2,
+  e:"整合：Int＋IHF；切離還要 <b>Xis</b>。"}
+];
+</script>
+<script>var CH_NO="04",CH_TITLE="第 4 章",D=[],SECN={};</script>
+<script src="bk_gl.js"></script>
+<script src="bk_study.js"></script>
+<script src="bk_core.js"></script>
+</body>
+</html>
