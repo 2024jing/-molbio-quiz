@@ -248,3 +248,15 @@ table.freq td:nth-child(2){white-space:nowrap}
 .bridge{background:#f0f9ff;border:1px dashed #0284c7;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:16px;color:#0c4a6e}
 .bridge::before{content:"🔗 銜接　";font-weight:700;color:#0369a1}
 body.brief .sec.det:not(.open) .bridge{display:none}
+
+.story{margin:8px 0 12px 1.2em;padding:0}.story li{margin:6px 0}
+/* 易混淆總整理 */
+.cfindex .cftoc{margin:8px 0 10px}.cfindex .cftoc b{display:block;color:#0f5e8c;margin:6px 0 2px}
+.cfindex .cftoc a{display:block;padding:3px 0 3px 10px;border-left:3px solid #e0f2fe;margin:2px 0}
+.cf{margin:14px 0 26px;padding-bottom:16px;border-bottom:2px dashed #cbd5e1}.cf:last-child{border-bottom:0}
+.cf h3{margin-top:10px}
+.cftip{background:#f8fafc;border-left:4px solid #64748b;border-radius:6px;padding:8px 12px}
+.cfnone{font-size:14px;color:#64748b;margin:8px 0}
+.cfgo{display:inline-block;margin-top:6px;font-size:15px;color:#0f5e8c;font-weight:600}
+.exam ul{margin:6px 0 0 1.1em;padding:0}.exam li{margin:3px 0}
+.tools a.cflink{background:#fef3c7;color:#92400e}

@@ -11,7 +11,7 @@
   <div class="book">分子生物學（曾哲明 第 2 版）章節順序・內容依老師講義整理</div>
   <h1>第 3 章　原核細胞基因的轉錄與調控</h1>
   <div class="en">Chapter 3 Transcription and Gene Regulation in Prokaryotes ・ 老師講義未單獨教授（本章為補充）</div>
-<div class="tools"><button id="lisBtn">🎧 聽讀</button><a href="index.html">全部章節</a><a href="#s0">本章地圖</a></div>
+<div class="tools"><button id="lisBtn">🎧 聽讀</button><a href="index.html">全部章節</a><a class="cflink" href="bk_confuse.html#ch3">🔀 易混淆</a><a href="#s0">本章地圖</a></div>
 </header>
 <div class="modebar"><span>閱讀模式</span>
   <button id="mBrief" onclick="setMode('brief')">精簡（核心路線）</button>
@@ -22,7 +22,7 @@
 <div class="note"><b>本章說明：</b>老師第 5 講（本書第 5 章）只用一小段「原核 RNA 聚合酶與啟動子」做對照，習作也有 4 題原核題。乳糖操縱組等內容老師沒有教，以下依<b>一般分子生物學教科書</b>整理，<b>整章屬 <span class="add">補充</span></b>，小節對照課本目錄 3-1～3-5。</div>
 <nav class="toc">
   <b>本章目錄</b>
-  <a href="#s0">本章地圖：細菌怎麼「看情況」開關基因</a>
+  <a href="#s0">本章導讀：先看懂這一章在講什麼</a>
   <a href="#s1">3-1 轉錄調控序列</a>
   <a href="#s2">3-2 原核細胞的轉錄</a>
   <a class="sub" href="#s2a">RNA 聚合酶與 σ 因子</a>
@@ -42,9 +42,17 @@
 </nav>
 
 <section class="sec" id="s0">
-  <h2>本章地圖：細菌怎麼「看情況」開關基因</h2>
+  <h2>本章導讀：先看懂這一章在講什麼</h2>
   <div class="en">Big picture</div>
-  <div class="lead"><b>破題</b>　細菌沒有細胞核，環境一變就要馬上改做別的酵素才能活下去。它的方法是：<span class="key">把功能相關的基因排在一起、共用一個開關（操縱組），再讓「環境中的小分子」去控制開關蛋白。</span>先看 DNA 上有哪些開關位置（3-1）和轉錄機器（3-2），再看兩個經典範例：乳糖操縱組（3-3）與色胺酸操縱組（3-4），最後是應付高溫、缺養分等壓力的全面性系統（3-5）。</div>
+  <div class="note"><b>這章要讀到什麼程度？</b>老師講義沒有單獨教這一章，習作只考了 4 個點（見最後「要背的」）。所以目標是：<b>① 用自己的話說得出「細菌為什麼要、怎麼開關基因」；② 背熟 4 個習作考點。</b>乳糖、色胺酸操縱組的細節看懂概念就好。</div>
+
+  <h3>一、一個故事看懂整章</h3>
+  <ol class="story">
+    <li><b>主角</b>：大腸桿菌住在人的大腸裡，只能吃主人吃完流下來的東西——喝牛奶就有<b>乳糖</b>、吃澱粉就有<b>葡萄糖</b>、吃肉蛋豆就有<b>色胺酸</b>（蛋白質分解出的胺基酸）。這些東西<b>時有時無</b>。</li>
+    <li><b>問題</b>：做酵素要花能量和原料，用不到的酵素做了就是浪費。所以細菌要「看外面有什麼，再決定做什麼」。</li>
+    <li><b>做法</b>：把同一件工作要用的基因排在一起、共用一個開關，這一組叫<b>操縱組</b>（operon）。</li>
+    <li><b>開關怎麼動</b>：外面的小分子進到細胞（<b>環境訊號</b>）→ 被<b>調控蛋白</b>感應到 → 調控蛋白貼上或離開<b>DNA 上的開關</b> → 整組基因一起開或關。就是下面這張圖。</li>
+  </ol>
   <figure class="pic"><svg viewBox="0 0 480 140" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif">
     <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#374151"/></marker></defs>
     <g font-size="12" text-anchor="middle">
@@ -56,6 +64,45 @@
       <path d="M405 64 v26" stroke="#374151" stroke-width="2" marker-end="url(#a3)"/>
       <rect x="250" y="92" width="220" height="36" rx="10" fill="#f0fdf4" stroke="#15803d"/><text x="360" y="115">一整組結構基因一起開或關</text>
     </g></svg><figcaption>圖 3-1　原核基因調控的基本邏輯。</figcaption></figure>
+
+  <h3>二、圖上的零件，一次講清楚</h3>
+  <div class="tblwrap"><table>
+    <tr><th>名詞</th><th>它是什麼</th><th>工廠比喻</th></tr>
+    <tr><td><b>環境訊號</b></td><td>細菌周圍、會改變的小分子（乳糖、葡萄糖、色胺酸）</td><td>今天送來的原料</td></tr>
+    <tr><td><b>調控蛋白</b></td><td>感應訊號、決定基因開或關的蛋白質。<b>阻遏蛋白</b>擋住轉錄；<b>CAP</b> 幫忙轉錄</td><td>主管：阻遏蛋白＝煞車，CAP＝油門</td></tr>
+    <tr><td><b>操作子</b>（operator）</td><td>DNA 上讓阻遏蛋白貼的位置</td><td>煞車踏板</td></tr>
+    <tr><td><b>啟動子</b>（promoter）</td><td>DNA 上 RNA 聚合酶開始抄寫的地方</td><td>生產線起點</td></tr>
+    <tr><td><b>RNA 聚合酶＋σ 因子</b></td><td>把 DNA 抄成 RNA 的酵素；σ 負責認出啟動子</td><td>抄寫機＋導航員</td></tr>
+    <tr><td><b>結構基因</b></td><td>真正做酵素的基因，一組排在一起</td><td>生產線本身</td></tr>
+  </table></div>
+
+  <h3>三、兩種開關邏輯（3-3、3-4 的核心）</h3>
+  <div class="tblwrap"><table>
+    <tr><th></th><th>乳糖操縱組（lac）</th><th>色胺酸操縱組（trp）</th></tr>
+    <tr><td>工作</td><td><b>分解</b>乳糖來吃</td><td><b>自己製造</b>色胺酸</td></tr>
+    <tr><td>平常</td><td>關</td><td>開</td></tr>
+    <tr><td>什麼時候改變</td><td>乳糖來了 → 開</td><td>色胺酸夠了 → 關</td></tr>
+    <tr><td>工廠比喻</td><td>有訂單才開線</td><td>庫存滿了就停產</td></tr>
+  </table></div>
+  <p class="core">lac 還多一個條件：細菌最愛葡萄糖，<b>有葡萄糖時先吃葡萄糖</b>，乳糖酵素只做一點；要「有乳糖、沒葡萄糖」才全速開。</p>
+
+  <h3>四、五節各講故事的哪一段</h3>
+  <div class="tblwrap"><table>
+    <tr><th>小節</th><th>在故事裡的位置</th></tr>
+    <tr><td>3-1 轉錄調控序列</td><td>開關零件在 DNA 上的<b>位置</b>（啟動子、操作子）</td></tr>
+    <tr><td>3-2 原核細胞的轉錄</td><td>抄寫機器怎麼<b>開始、結束</b>（σ 因子、終止子）</td></tr>
+    <tr><td>3-3 乳糖操縱組</td><td>範例一：有乳糖才開</td></tr>
+    <tr><td>3-4 色胺酸操縱組</td><td>範例二：色胺酸夠了就關</td></tr>
+    <tr><td>3-5 全面性調控</td><td>遇到高溫、DNA 受傷等大事時，<b>一次切換一大群基因</b></td></tr>
+  </table></div>
+
+  <div class="sum"><b class="t">要背的（習作出過）</b><ul>
+    <li>RNA 聚合酶：<b>核心酶＋σ 因子＝全酶</b>；σ 負責認啟動子。</li>
+    <li>原核啟動子的 −10 區叫 <b>Pribnow box</b>（TATAAT），是<b>原核</b>的，不是真核。</li>
+    <li>原核內在終止子＝<b>GC 富集的髮夾＋一串 U</b>。</li>
+    <li><b>SOS 反應</b>：DNA 受傷時 RecA 活化，LexA 自我切割，修補基因打開。</li>
+  </ul></div>
+  <p class="note">表中的比喻只是幫助理解，考試請用正式名詞作答。</p>
   <div class="bridge">為什麼要學細菌？Jacob 與 Monod 在 1961 年用乳糖操縱組建立了「基因可以被調控」的觀念（1965 年諾貝爾獎），第 6 章真核的轉錄因子、增強子都是在這個基礎上發展的。另外，附錄的藍白篩選、IPTG 誘導表現，用的就是本章的 lac 系統。</div>
 </section>
 

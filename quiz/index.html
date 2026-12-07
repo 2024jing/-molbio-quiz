@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-Hant"><head>
+<script>(function(){var p=location.pathname;if(!/\/$|\.html$/.test(p))location.replace(p+"/"+location.search+location.hash)})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>營養分子生物學 習作練習</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -112,11 +113,12 @@ main{padding-top:18px;display:grid;gap:16px}
 .say{border:1px solid #bfd4e6;background:#f2f7fb;color:#0f3d5c;border-radius:14px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;line-height:1.3}
 .say.play{background:#dbeafe;border-color:#2563eb}
 @media (prefers-color-scheme:dark){.say{background:#18303e;border-color:#2a4a60;color:#d6e9f5}.saybar .lab{color:#9fb0b8}}
+.cfref{background:#fffbeb;border-left-color:#f59e0b;margin-top:6px}
 </style></head>
 <body>
 <header>
   <div class="head-in">
-    <div class="row top"><nav class="links"><a href="../">⌂ 首頁</a><a href="../guide/">📖 逐講導讀</a></nav><div class="stats" id="stats"></div></div>
+    <div class="row top"><nav class="links"><a href="/-molbio-quiz/">⌂ 首頁</a><a href="/-molbio-quiz/book/">📘 課本版</a><a href="/-molbio-quiz/book/bk_confuse.html">🔀 易混淆</a></nav><div class="stats" id="stats"></div></div>
     <div class="units" id="units" role="tablist" aria-label="選擇單元"></div>
     <div class="bar" aria-hidden="true"><i id="barfill"></i></div>
     <div class="row"><h1 id="utitle">單元 1</h1><button class="gridbtn" id="toggleGrid" aria-expanded="false" aria-controls="grid">題號總覽</button></div>
@@ -184,7 +186,8 @@ window.UNITS[12]={"q": [{"s": "亞硝酸鹽是致癌物質，其原因是會將�
 </script>
 <script>
 {
-const GUIDE="../guide/";
+const GUIDE="/-molbio-quiz/guide/";
+const CFMAP={"11-29": [["c01", "同源染色體 vs 姊妹染色分體"], ["c29", "易位 vs 互換"]], "4-20": [["c01", "同源染色體 vs 姊妹染色分體"]], "4-2": [["c01", "同源染色體 vs 姊妹染色分體"]], "1-2": [["c01", "同源染色體 vs 姊妹染色分體"], ["c02", "分離律 vs 獨立分配律"]], "1-82": [["c03", "鹼基 vs 核苷 vs 核苷酸"]], "1-47": [["c03", "鹼基 vs 核苷 vs 核苷酸"]], "1-43": [["c03", "鹼基 vs 核苷 vs 核苷酸"]], "1-17": [["c03", "鹼基 vs 核苷 vs 核苷酸"], ["c05", "DNA vs RNA"]], "1-31": [["c04", "嘌呤 vs 嘧啶"]], "1-48": [["c04", "嘌呤 vs 嘧啶"]], "1-50": [["c04", "嘌呤 vs 嘧啶"]], "1-52": [["c04", "嘌呤 vs 嘧啶"]], "1-71": [["c05", "DNA vs RNA"]], "1-30": [["c06", "氫鍵 vs 磷酸二酯鍵（vs 糖苷鍵）"]], "1-69": [["c06", "氫鍵 vs 磷酸二酯鍵（vs 糖苷鍵）"]], "1-89": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-74": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-62": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-64": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-66": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-63": [["c07", "變性 vs 復性；260 vs 280 vs 230 nm"]], "1-110": [["c08", "常染色質 vs 異染色質"]], "1-99": [["c09", "拓樸異構酶 I vs II"]], "1-100": [["c09", "拓樸異構酶 I vs II"]], "8-26": [["c12", "轉錄 vs 轉譯"]], "11-50": [["c13", "全酶 vs 核心酶（σ 因子）"]], "5-23": [["c13", "全酶 vs 核心酶（σ 因子）"]], "5-24": [["c13", "全酶 vs 核心酶（σ 因子）"]], "5-25": [["c13", "全酶 vs 核心酶（σ 因子）"]], "5-26": [["c13", "全酶 vs 核心酶（σ 因子）"]], "11-48": [["c14", "RNA 聚合酶 I vs II vs III"]], "11-49": [["c14", "RNA 聚合酶 I vs II vs III"]], "5-21": [["c14", "RNA 聚合酶 I vs II vs III"]], "5-19": [["c14", "RNA 聚合酶 I vs II vs III"]], "5-22": [["c14", "RNA 聚合酶 I vs II vs III"]], "11-51": [["c14", "RNA 聚合酶 I vs II vs III"]], "11-39": [["c15", "原核 vs 真核啟動子（Pribnow box vs TATA box）"]], "11-40": [["c15", "原核 vs 真核啟動子（Pribnow box vs TATA box）"]], "5-11": [["c15", "原核 vs 真核啟動子（Pribnow box vs TATA box）"]], "11-53": [["c16", "原核 vs 真核核糖體"]], "5-31": [["c16", "原核 vs 真核核糖體"]], "5-33": [["c16", "原核 vs 真核核糖體"]], "6-9": [["c17", "DNA 甲基化 vs 組蛋白乙醯化"]], "6-8": [["c17", "DNA 甲基化 vs 組蛋白乙醯化"]], "6-12": [["c17", "DNA 甲基化 vs 組蛋白乙醯化"]], "6-11": [["c17", "DNA 甲基化 vs 組蛋白乙醯化"]], "6-18": [["c17", "DNA 甲基化 vs 組蛋白乙醯化"]], "11-46": [["c18", "轉錄活化子 vs 輔活化子"]], "5-16": [["c18", "轉錄活化子 vs 輔活化子"]], "7-18": [["c19", "外顯子 vs 內含子"]], "7-20": [["c19", "外顯子 vs 內含子"]], "7-30": [["c19", "外顯子 vs 內含子"]], "7-38": [["c20", "選擇性剪接 vs RNA 編輯"]], "7-40": [["c20", "選擇性剪接 vs RNA 編輯"]], "7-5": [["c21", "5′ 帽 vs 3′ poly(A) 尾"]], "7-6": [["c21", "5′ 帽 vs 3′ poly(A) 尾"]], "7-12": [["c21", "5′ 帽 vs 3′ poly(A) 尾"]], "7-10": [["c21", "5′ 帽 vs 3′ poly(A) 尾"]], "8-1": [["c22", "密碼子 vs 反密碼子"]], "8-9": [["c22", "密碼子 vs 反密碼子"]], "8-11": [["c22", "密碼子 vs 反密碼子"]], "8-38": [["c23", "核糖體 A 位 vs P 位 vs E 位"]], "2-30": [["c24", "解旋酶 vs SSB vs 拓樸異構酶"]], "2-32": [["c24", "解旋酶 vs SSB vs 拓樸異構酶"]], "2-34": [["c24", "解旋酶 vs SSB vs 拓樸異構酶"]], "2-24": [["c25", "DNA 聚合酶 I vs III（大腸桿菌）"]], "2-25": [["c25", "DNA 聚合酶 I vs III（大腸桿菌）"]], "2-40": [["c25", "DNA 聚合酶 I vs III（大腸桿菌）"]], "2-12": [["c26", "領先股 vs 遲緩股"]], "2-17": [["c26", "領先股 vs 遲緩股"]], "2-36": [["c26", "領先股 vs 遲緩股"]], "2-16": [["c26", "領先股 vs 遲緩股"]], "2-6": [["c27", "半保留複製：「每個雙股一舊一新」vs「每一股新舊混合」"]], "2-5": [["c27", "半保留複製：「每個雙股一舊一新」vs「每一股新舊混合」"]], "2-28": [["c28", "細胞內複製的引子 vs PCR 的引子"]], "2-3": [["c28", "細胞內複製的引子 vs PCR 的引子"]], "10-7": [["c28", "細胞內複製的引子 vs PCR 的引子"]], "2-4": [["c28", "細胞內複製的引子 vs PCR 的引子"]], "11-3": [["c29", "易位 vs 互換"]], "11-17": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "11-18": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "11-19": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "11-20": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "3-40": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "3-43": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "3-44": [["c30", "四種修補：直接修復 vs 鹼基切除 vs 核苷酸切除 vs 錯配修補"]], "11-30": [["c32", "同源重組 vs 特定位置重組 vs 轉位"]], "11-33": [["c32", "同源重組 vs 特定位置重組 vs 轉位"]], "4-1": [["c32", "同源重組 vs 特定位置重組 vs 轉位"]], "11-35": [["c33", "轉位子兩端：反向重複 vs 正向（直接）重複"]], "4-28": [["c33", "轉位子兩端：反向重複 vs 正向（直接）重複"]], "4-29": [["c33", "轉位子兩端：反向重複 vs 正向（直接）重複"]], "11-26": [["c34", "致癌基因 vs 抑癌基因"]], "4-19": [["c34", "致癌基因 vs 抑癌基因"]], "3-11": [["c34", "致癌基因 vs 抑癌基因"]], "10-45": [["c35", "南方 vs 北方 vs 西方墨點法"]], "10-47": [["c35", "南方 vs 北方 vs 西方墨點法"]], "10-50": [["c35", "南方 vs 北方 vs 西方墨點法"]], "10-52": [["c35", "南方 vs 北方 vs 西方墨點法"]], "10-37": [["c36", "電泳 vs 凝膠過濾（大小分子誰跑得快）"]], "10-38": [["c36", "電泳 vs 凝膠過濾（大小分子誰跑得快）"]], "10-87": [["c37", "限制酶 vs 連接酶 vs 聚合酶"]], "4-10": [["c37", "限制酶 vs 連接酶 vs 聚合酶"]], "10-81": [["c37", "限制酶 vs 連接酶 vs 聚合酶"]]};
 const guideLink=(r,u)=>{const m=/第\s*(\d+)\s*講/.exec(r||"");const n=m?+m[1]:u;return GUIDE+"mb_ch"+String(n).padStart(2,"0")+".html";};
 const L=["A","B","C","D","E"];
 const NAMES={1:"核酸分子的結構",2:"DNA 複製",3:"DNA 的突變與修補",4:"DNA 的重組與轉位",5:"真核細胞基因的轉錄",6:"真核細胞基因轉錄的調控",7:"傳訊 RNA 的轉錄後修飾",8:"轉譯：合成蛋白質",9:"轉譯後修飾與蛋白轉送",10:"分子生物學之技術",11:"第 2 次考試（期中）",12:"期中總複習（考2＋習作單元 3～5）"};
@@ -230,6 +233,9 @@ function render(){
     if(it.x&&it.x.length) h+=`<ul>${it.x.map(s=>`<li>${s}</li>`).join("")}</ul>`;
     if(it.w) h+=`<div class="warn">⚠ ${it.w}</div>`;
     if(it.r) h+=`<div class="ref">回導讀複習：${it.r}　<a href="${guideLink(it.r,unit)}" target="_blank" rel="noopener">開啟導讀第 ${(/第\s*(\d+)\s*講/.exec(it.r)||[,unit])[1]} 講</a></div>`;
+    {const qi=window.UNITS[unit].q.indexOf(it)+1;let k=unit<=11?unit+"-"+qi:"";
+     if(unit===12&&it.t){let m=/考2 第 (\d+) 題/.exec(it.t);if(m)k="11-"+m[1];else{m=/習作單元 (\d+) 第 (\d+) 題/.exec(it.t);if(m)k=m[1]+"-"+m[2];}}
+     const c=CFMAP[k];if(c)h+=`<div class="ref cfref">🔀 容易搞混，看對照：${c.map(x=>`<a href="/-molbio-quiz/book/bk_confuse.html#${x[0]}" target="_blank" rel="noopener">${x[1]}</a>`).join("、")}</div>`;}
     h+=`</div>`;}
   h+=`<div class="nav"><button type="button" id="prev" ${pos<=0?"disabled":""}>上一題</button>
   <button type="button" class="primary" id="next" ${done?"":"disabled"}>${pos===ord.length-1?"看成績":"下一題"}</button></div></section>

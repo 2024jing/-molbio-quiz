@@ -15,9 +15,20 @@ function enw(s){s=String(s);var out='',last=0;s.replace(RUN,function(m,i){var w=
 var audState=0,audWait=[],curA=null;
 function loadAud(cb){if(window.MB_AUD)return cb&&cb();if(cb)audWait.push(cb);if(audState)return;audState=1;var sc=document.createElement('script');sc.src='bk_aud.js';
   sc.onload=function(){var w=audWait;audWait=[];w.forEach(function(f){f()})};sc.onerror=function(){audState=0;var w=audWait;audWait=[];w.forEach(function(f){f(true)})};document.head.appendChild(sc)}
-function playKey(k,btn,done){loadAud(function(){var A=window.MB_AUD,b=A&&A[k];
-  if(!b){if(k&&k.slice(0,2)==='t:'&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(k.slice(2));u.lang='en-US';u.rate=.9;if(btn)btn.classList.add('play');u.onend=u.onerror=function(){if(btn)btn.classList.remove('play');if(done)done()};speechSynthesis.speak(u);return}catch(_){}}if(done)done();return}try{if(curA)curA.pause()}catch(e){}var a=new Audio('data:audio/mpeg;base64,'+b);curA=a;if(btn)btn.classList.add('play');
-  var fin=function(){if(btn)btn.classList.remove('play');if(done){var d=done;done=null;d()}};a.onended=a.onerror=fin;var p=a.play();if(p&&p.catch)p.catch(fin)})}
+/* 🔊 手機（iPhone、LINE 內建瀏覽器）只允許「按下的當下」開始播放：共用一個 Audio，按下時先解鎖，錄音檔一進頁面就先在背景載入 */
+var AEL=null,SIL='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABAAAAlgAenp6enp6enp6enp6enp6enp6enp6enp6pqampqampqampqampqampqampqampqamptPT09PT09PT09PT09PT09PT09PT09PT09P/////////////////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCcQAAAAAAAAJY+/rsqgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';
+function getA(){if(!AEL){try{AEL=new Audio()}catch(e){}}return AEL}
+function playKey(k,btn,done){var a=getA(),ready=!!window.MB_AUD;
+  if(a&&!ready){try{a.src=SIL;var q=a.play();if(q&&q.catch)q.catch(function(){})}catch(e){}}
+  if(!ready&&btn){btn.classList.add('play')}
+  loadAud(function(){var A=window.MB_AUD,b=A&&A[k];
+  if(!b){if(btn)btn.classList.remove('play');if(k&&k.slice(0,2)==='t:'&&window.speechSynthesis){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(k.slice(2));u.lang='en-US';u.rate=.9;if(btn)btn.classList.add('play');u.onend=u.onerror=function(){if(btn)btn.classList.remove('play');if(done)done()};speechSynthesis.speak(u);return}catch(_){}}if(done)done();return}
+  document.querySelectorAll('.sp.play,.say.play').forEach(function(x){if(x!==btn)x.classList.remove('play')});
+  if(!a){a=new Audio()}try{a.pause()}catch(e){}curA=a;if(btn)btn.classList.add('play');
+  var fin=function(){a.onended=a.onerror=null;if(btn)btn.classList.remove('play');if(done){var d=done;done=null;d()}};
+  a.onended=a.onerror=fin;a.src='data:audio/mpeg;base64,'+b;try{a.currentTime=0}catch(e){}var p=a.play();if(p&&p.catch)p.catch(fin)})}
+/* 錄音檔先在背景載入，第一次按就有聲音 */
+(function(){var go=function(){setTimeout(function(){loadAud()},400)};if(document.readyState==='complete')go();else window.addEventListener('load',go)})();
 /* 內文的 <i class="en-term"> 和 名詞小卡英文：加上 🔊 */
 function addSay(root){(root||document).querySelectorAll('i.en-term').forEach(function(el){if(el.dataset.done)return;el.dataset.done=1;el.innerHTML=enw(el.textContent)})}
 
