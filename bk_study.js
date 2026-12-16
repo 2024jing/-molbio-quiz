@@ -109,23 +109,23 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
   var MAP=[[/NADH\s*[＋+]\s*H\+/g,'NADH 加氫離子'],[/NADP\+/g,'NADP'],[/NAD\+/g,'NAD'],[/Na\+/g,'鈉離子'],[/K\+/g,'鉀離子'],[/H\+/g,'氫離子'],[/NAD⁺/g,'NAD'],[/NADP⁺/g,'NADP'],[/Na⁺\/K⁺/g,'鈉鉀'],[/Na⁺/g,'鈉離子'],[/K⁺/g,'鉀離子'],[/Ca²⁺/g,'鈣離子'],[/Mg²⁺/g,'鎂離子'],[/Fe²⁺/g,'亞鐵離子'],[/Zn²⁺/g,'鋅離子'],[/Mn²⁺/g,'錳離子'],[/Cu²⁺/g,'銅離子'],[/Fe³⁺/g,'三價鐵離子'],[/Cl⁻/g,'氯離子'],[/H⁺/g,'氫離子'],[/HCO₃⁻/g,'碳酸氫根'],
     [/CO₂/g,'二氧化碳'],[/H₂O₂/g,'過氧化氫'],[/H₂O/g,'水'],[/PO₂/g,'氧分壓'],[/O₂/g,'氧氣'],[/NH₃/g,'氨'],[/COO⁻/g,'羧酸根'],[/–COOH|-COOH/g,'羧基'],[/–OH|-OH/g,'羥基'],[/–SH|-SH/g,'硫醇基'],
     [/M⁻¹s⁻¹/g,'每莫耳每秒'],[/s⁻¹|sec⁻¹/g,'每秒'],[/mol\/L/g,'莫耳每公升'],[/kJ\/mol/g,'千焦耳每莫耳'],[/mmHg/g,'毫米汞柱'],[/\bmL\b/g,'毫升'],[/°C/g,'度'],
-    [/⇌/g,'可逆變成'],[/→/g,'，變成'],[/←/g,'，來自'],[/↑/g,'增加'],[/↓/g,'減少'],[/≈|≒/g,'約'],[/＞|>/g,'大於'],[/＜|<\/g,'小於'],[/(\d)\s*[–\-～~]\s*(\d)/g,'$1到$2'],[/×/g,'乘以'],[/÷/g,'除以'],[/＋/g,'加'],[/＝|=/g,'等於'],[/／/g,'或'],[/\bvs\.?\b/gi,'相對於'],
+    [/⇌/g,'可逆變成'],[/→/g,'，變成'],[/←/g,'，來自'],[/↑/g,'增加'],[/↓/g,'減少'],[/≈|≒/g,'約'],[/＞|>/g,'大於'],[/＜|\x3c/g,'小於'],[/(\d)\s*[–\-～~]\s*(\d)/g,'$1到$2'],[/×/g,'乘以'],[/÷/g,'除以'],[/＋/g,'加'],[/＝|=/g,'等於'],[/／/g,'或'],[/\bvs\.?\b/gi,'相對於'],
     [/α/g,'阿法'],[/β/g,'貝塔'],[/γ/g,'伽瑪'],[/δ/g,'德爾塔'],[/ω/g,'歐米伽'],[/Δ/g,'德爾塔'],[/′/g,'撇'],
     [/[₀-₉]/g,function(c){return '0123456789'['₀₁₂₃₄₅₆₇₈₉'.indexOf(c)]}],[/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,function(c){return '0123456789'['⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)]}],[/[⁺⁻]/g,''],
     [/[✓]/g,'對，'],[/[✕]/g,'錯，'],[/💡|📌|⚠|🔊|•|·/g,''],[/[|｜]/g,'，']];
   // 講義（非考題）：括號裡全是英文就略過，其他括號改成逗號
-  function sayNote(t){for(var g=0;g<3;g++)t=t.replace(/[（(]([^（）()]*)[）)]/g,function(m,x){x=x.trim();if(!/[一-鿿]/.test(x))return '';return '，'+x+'，'});
+  function sayNote(t){for(var g=0;g<3;g++)t=t.replace(/[（(]([^（）()]*)[）)]/g,function(m,x){x=x.trim();if(!/[一-鿿]/.test(x))return '';if(/^第\s*\d+[\s\d、，,–\-～至和與及]*[章節張頁]|^[圖表]\s*\d|^(見|參見|參考|詳見|復習)|^\d+(\.\d+)+(\s|$)|^\d+(\.\d+)+節/.test(x))return ''/*xref*/;return '，'+x+'，'});
     return fix(t)}
   // 考題：照原文念，括號改成停頓
-  function sayExam(t){t=t.replace(/[（(]/g,'，').replace(/[）)]/g,'，');return fix(t)}
-  function fix(t){MAP.forEach(function(p){t=t.replace(p[0],p[1])});
+  function sayExam(t){t=t.replace(/([\u4e00-\u9fff])\s*[（(]\s*[A-Za-z][A-Za-z0-9\s\-,.'’]*[）)]/g,'$1').replace(/[（(]/g,'，').replace(/[）)]/g,'，');return fix(t)}
+  function fix(t){t=t.replace(/([圖表])\s*(\d+)\s*[-–]\s*(\d+)/g,'$1 $2 之 $3').replace(/第\s*(\d+)\s*[-–]\s*(\d+)\s*節/g,'第 $1 之 $2 節').replace(/[–\-]?NH₃⁺/g,'銨基').replace(/[–\-]NH₂/g,'胺基').replace(/\s*([→⇌←])\s*/g,'$1').replace(/[（）()]/g,'，').replace(/[—―]+/g,'，');MAP.forEach(function(p){t=t.replace(p[0],p[1])});
     t=t.replace(/[，、]\s*。/g,'。').replace(/([？！。；])\s*[。，]/g,'$1');return t.replace(/，\s*([。；：！？、」])/g,'$1').replace(/(，\s*){2,}/g,'，').replace(/^[，、\s]+/,'').replace(/\s+/g,' ').trim()}
   function tidy(t){return t.replace(/[，、]\s*。/g,'。').replace(/([？！。；])\s*[。，]+/g,'$1').replace(/。{2,}/g,'。')}
-  function plain(el){var c=el.cloneNode(true);c.querySelectorAll('.sp,.en-term,.en,button,svg').forEach(function(x){x.remove()});c.querySelectorAll('br').forEach(function(x){x.replaceWith(plain.br||' ')});return c.textContent}
+  function plain(el){var c=el.cloneNode(true);c.querySelectorAll('.sp,.sp2,.web,.en-term,.en,.h3en,.src,button,svg').forEach(function(x){x.remove()});c.querySelectorAll('br').forEach(function(x){x.replaceWith(plain.br||' ')});return c.textContent}
 
   /* ---------- 把整頁切成一段一段（參考人體生理學導讀） ---------- */
   var NUM='一二三四五六七八九十';
-  var SEL='h2,.lead>div,.lead,.oneline,.think,.bridge,h3,p,li,.eg,.nut,.warn,.exam,.mn,.calc,tr,figcaption,.path .step,.path .arr,.q[data-id]';
+  var SEL='.ansb,h2,.lead>div,.lead,.oneline,.think,.bridge,h3,p,li,.eg,.nut,.warn,.exam,.mn,.calc,tr,figcaption,.path .step,.path .arr,.q[data-id]';
   function rowText(tr){var cs=tr.cells;if(!cs.length||[].every.call(cs,function(c){return c.tagName==='TH'}))return '';var tb=tr.closest('table'),hd=tb.rows[0],lab=[].map.call(hd.cells,function(c){return sayNote(plain(c).replace(/[（(][^）)]*[）)]/g,''))});
     var first=tr===tb.rows[1];return (first?'我們用表格整理一下。':'')+[].map.call(cs,function(c,i){var v=sayNote(plain(c)).replace(/[。，\s]+$/,'');if(!v||v==='—')return '';return i===0?v+'，':(lab[i]&&cs.length>2?lab[i]+'是':'')+v+'。'}).join('').replace(/。，/g,'，').replace(/。{2,}/g,'。')}
   function collect(){var out=[],main=document.querySelector('main'),h3n=0,pn=0;
@@ -139,7 +139,7 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
       else if(el.matches('.lead'))t=sayNote(plain(el).replace(/^破題\s*/,''));
       else if(el.matches('.oneline'))t='簡單講一句話，'+sayNote(plain(el));
       else if(el.matches('.think'))t='先想一個問題喔，'+sayNote(plain(el));
-      else if(tag==='H3'){var ti3=sayNote(plain(el));t=['接下來看「'+ti3+'」。','再來講「'+ti3+'」。','下一個重點，「'+ti3+'」。','我們來看「'+ti3+'」。'][h3n++%4]}
+      else if(tag==='H3'){var ti3=sayNote(plain(el)).replace(/\s+[A-Za-z][\x00-\x7F’'–—]*$/,'');t=['接下來看「'+ti3+'」。','再來講「'+ti3+'」。','下一個重點，「'+ti3+'」。','我們來看「'+ti3+'」。'][h3n++%4]}
       else if(el.matches('p.core'))t='先講重點，'+sayNote(plain(el));
       else if(tag==='P'){t=sayNote(plain(el));if(/^V₀|^1\/V₀|^E ＋/.test(plain(el).trim()))t='公式是，'+t}
       else if(tag==='LI'){var list=el.parentElement,items=[].filter.call(list.children,function(x){return x.tagName==='LI'}),k=items.indexOf(el),n=items.length;
@@ -156,7 +156,7 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
   function qIntro(d){var m=d.l.match(/^(\d+)-(\d)\s*(營養學)?\s*第\s*(\d+)\s*題/);return '我們來做國考題。'+(m?m[1]+' 年第'+NUM[+m[2]-1]+'次'+(m[3]?'營養學':'')+'，第 '+m[4]+' 題。':'')}
   function qText(d){var t=sayExam(d.q)+'。';if(d.fig)t+='附圖說明，'+sayNote(d.fig)+'。';d.o.forEach(function(o,i){t+='選項 '+'ABCD'[i]+'，'+sayExam(o)+'。'});return tidy(t)}
   function expText(d,p){var ok=p===undefined?null:d.a.indexOf(p)>=0;var t=(ok===null?'':(ok?'答對了！':'答錯了喔。'))+'正確答案是 '+d.a.split('').join('、')+'。'+sayNote(d.e)+'。';
-    d.x.forEach(function(x){var m=x.match(/^([ABCD])\s*([✓✕])\s*(.*)$/);if(m)t+='選項 '+m[1]+(m[2]==='✓'?'，對，':'，錯，')+sayNote(m[3])+'。'});
+    var neg=/錯誤|不正確|有誤|不是|不屬於|除外|不會|無法|不能|何者非|不符/.test(d.q||'');d.x.forEach(function(x){var m=x.match(/^([ABCD])\s*([✓✕])\s*(.*)$/);if(m)t+='選項 '+m[1]+(neg?(m[2]==='✓'?'，是答案，':'，不是答案，'):(m[2]==='✓'?'，對，':'，錯，'))+sayNote(m[3])+'。'});
     if(d.w)t+='特別注意，'+sayNote(d.w)+'。';return tidy(t)}
 
   /* ---------- 說話（中文用中文聲音，英文優先用錄好的發音） ---------- */
@@ -167,19 +167,22 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
   if(ss){pickVoice();if(ss.addEventListener)ss.addEventListener('voiceschanged',pickVoice);else ss.onvoiceschanged=pickVoice}
   var RUN=/[A-Za-zα-ωΔ][A-Za-z0-9α-ωΔ'’\-,:\/\.₀-₉⁰-⁹⁺⁻]*(?:\s[A-Za-z0-9α-ωΔ][A-Za-z0-9α-ωΔ'’\-,:\/\.₀-₉⁰-⁹⁺⁻]*)*/g;
   function spell(w){return w.split(/\s+/).map(function(x){var up=(x.match(/[A-Z]/g)||[]).length;return (up>=2||(/\d/.test(x)&&up>=1))&&x.length<=8?x.replace(/-/g,'').split('').join(' '):x}).join(' ')}
-  function pieces(t){var out=[];t.split(/(?<=[。！？；])/).forEach(function(p){p=p.trim();if(!p)return;
-      while(p.length>110){var k=p.lastIndexOf('，',110);if(k<20)k=110;out.push(p.slice(0,k+1));p=p.slice(k+1)}if(p)out.push(p)});
-    var res=[];out.forEach(function(c){var last=0;c.replace(RUN,function(m,i){var w=m.replace(/^[\s,.:\/\-]+|[\s,.:\/\-]+$/g,'');if(w.replace(/[^A-Za-z]/g,'').length<2)return m;var j=i+m.indexOf(w);
-        if(j>last)res.push({t:c.slice(last,j)});res.push({t:w,en:true,k:IDX[w.toLowerCase()]});last=j+w.length;return m});if(last<c.length)res.push({t:c.slice(last)})});
-    return res.filter(function(x){return x.en||/[一-鿿0-9]/.test(x.t)})}
+  function pieces(t){var out=[];if(window.ZH_FIX)window.ZH_FIX.forEach(function(p){t=t.replace(p[0],p[1])});
+t.split(/(?<=[。！？；])/).forEach(function(p){p=p.trim();if(!p)return;while(p.length>120){var k=p.lastIndexOf('，',120);if(k<30)k=120;out.push(p.slice(0,k+1));p=p.slice(k+1)}if(p)out.push(p)});
+var mg=[];out.forEach(function(p){if(mg.length&&mg[mg.length-1].length+p.length<=90)mg[mg.length-1]+=p;else mg.push(p)});
+var res=[];mg.forEach(function(c){c=c.replace(RUN,function(m){var w=m.replace(/^[\s,.:\/\-]+|[\s,.:\/\-]+$/g,'');if(/[a-z]{3,}/.test(w))return m;return m});
+var last=0;c.replace(RUN,function(m,i){var w=m.replace(/^[\s,.:\/\-]+|[\s,.:\/\-]+$/g,'');if(!/[a-z]{3,}/.test(w))return m;var j=i+m.indexOf(w);
+if(j>last)res.push({t:c.slice(last,j)});res.push({t:w,en:true,k:IDX[w.toLowerCase()]});last=j+w.length;return m});if(last<c.length)res.push({t:c.slice(last)})});
+return res.filter(function(x){return x.en||/[一-鿿0-9A-Za-z]/.test(x.t)})}
   function speak(text,done){stopRec();ss.cancel();try{curA&&curA.pause()}catch(_){}queue=pieces(text);afterSpeak=done;next()}
   function busy(){return state==='speaking'||state==='card'}
   function next(){if(!busy())return;if(!queue.length){var d=afterSpeak;afterSpeak=null;d&&d();return}
     var it=queue.shift();
-    if(it.en&&it.k&&window.MB_AUD&&MB_AUD[it.k]){playKey(it.k,null,function(){setTimeout(function(){if(busy())next()},60)});return}
-    var u=new SpeechSynthesisUtterance(it.en?spell(it.t):it.t.replace(/、/g,'，'));
-    if(it.en){if(!enV)pickEn();if(enV){u.voice=enV;u.lang=enV.lang}u.rate=Math.max(.6,rate*.9)}else{if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='zh-TW';u.rate=rate}
-    u.onend=function(){setTimeout(function(){if(busy())next()},80)};
+    if(it.en&&it.k&&window.MB_AUD&&MB_AUD[it.k]){playKey(it.k,null,function(){setTimeout(function(){if(busy())next()},15)});return}
+    if(it.en&&window.enClip&&!it.noMp3&&!window.__noMp3){var src=enClip(it.t);if(src){var A=window.__lisA||(window.__lisA=new Audio());A.onended=function(){setTimeout(function(){if(busy())next()},15)};A.onerror=function(){queue.unshift({t:it.t,en:true,noMp3:1});setTimeout(function(){if(busy())next()},0)};A.src=src;var pp=A.play();if(pp&&pp.catch)pp.catch(function(){window.__noMp3=1;A.onerror=null;queue.unshift({t:it.t,en:true,noMp3:1});setTimeout(function(){if(busy())next()},0)});return}}
+    var u=new SpeechSynthesisUtterance(it.en?it.t:it.t.replace(/、/g,'，'));
+    if(it.en){if(!enV)pickEn();if(enV){u.voice=enV;u.lang=enV.lang}u.rate=Math.max(.6,rate*.92)}else{if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='zh-TW';u.rate=rate}
+    u.onend=function(){setTimeout(function(){if(busy())next()},queue.length&&(it.en||queue[0].en)?10:60)};
     u.onerror=function(e){if(e.error!=='interrupted'&&e.error!=='canceled'){ui('語音播放失敗（'+e.error+'），請改用 Chrome 開啟。');setTimeout(function(){if(busy())next()},300)}};
     window._bioU=u;ss.speak(u)}
 
