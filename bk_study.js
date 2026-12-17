@@ -121,13 +121,14 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
   function fix(t){t=t.replace(/([圖表])\s*(\d+)\s*[-–]\s*(\d+)/g,'$1 $2 之 $3').replace(/第\s*(\d+)\s*[-–]\s*(\d+)\s*節/g,'第 $1 之 $2 節').replace(/[–\-]?NH₃⁺/g,'銨基').replace(/[–\-]NH₂/g,'胺基').replace(/\s*([→⇌←])\s*/g,'$1').replace(/[（）()]/g,'，').replace(/[—―]+/g,'，');MAP.forEach(function(p){t=t.replace(p[0],p[1])});
     t=t.replace(/[，、]\s*。/g,'。').replace(/([？！。；])\s*[。，]/g,'$1');return t.replace(/，\s*([。；：！？、」])/g,'$1').replace(/(，\s*){2,}/g,'，').replace(/^[，、\s]+/,'').replace(/\s+/g,' ').trim()}
   function tidy(t){return t.replace(/[，、]\s*。/g,'。').replace(/([？！。；])\s*[。，]+/g,'$1').replace(/。{2,}/g,'。')}
-  function plain(el){var c=el.cloneNode(true);c.querySelectorAll('.sp,.sp2,.web,.en-term,.en,.h3en,.src,button,svg').forEach(function(x){x.remove()});c.querySelectorAll('br').forEach(function(x){x.replaceWith(plain.br||' ')});return c.textContent}
+  function plain(el){var c=el.cloneNode(true);c.querySelectorAll('.dup,.sp,.sp2,.web,.en-term,.en,.h3en,.src,button,svg').forEach(function(x){x.remove()});c.querySelectorAll('br').forEach(function(x){x.replaceWith(plain.br||' ')});return c.textContent}
 
   /* ---------- 把整頁切成一段一段（參考人體生理學導讀） ---------- */
   var NUM='一二三四五六七八九十';
   var SEL='.ansb,h2,.lead>div,.lead,.oneline,.think,.bridge,h3,p,li,.eg,.nut,.warn,.exam,.mn,.calc,tr,figcaption,.path .step,.path .arr,.q[data-id]';
-  function rowText(tr){var cs=tr.cells;if(!cs.length||[].every.call(cs,function(c){return c.tagName==='TH'}))return '';var tb=tr.closest('table'),hd=tb.rows[0],lab=[].map.call(hd.cells,function(c){return sayNote(plain(c).replace(/[（(][^）)]*[）)]/g,''))});
-    var first=tr===tb.rows[1];return (first?'我們用表格整理一下。':'')+[].map.call(cs,function(c,i){var v=sayNote(plain(c)).replace(/[。，\s]+$/,'');if(!v||v==='—')return '';return i===0?v+'，':(lab[i]&&cs.length>2?lab[i]+'是':'')+v+'。'}).join('').replace(/。，/g,'，').replace(/。{2,}/g,'。')}
+  function rowText(tr){var cs=[].filter.call(tr.cells,function(c){return !c.classList.contains('dup')});if(!cs.length||[].every.call(cs,function(c){return c.tagName==='TH'}))return '';var tb=tr.closest('table'),hd=tb.rows[0],lab=[].map.call(hd.cells,function(c){return sayNote(plain(c).replace(/[（(][^）)]*[）)]/g,''))});
+    var first=tr===tb.rows[1];var NOLAB=/^(補充|備註|說明|其他|註|附註|重點|特點|考點|提醒|記法|例子|舉例|臨床意義|意義|備考)$/,vs=[].map.call(cs,function(c){return sayNote(plain(c)).replace(/[。，；\s]+$/,'')}),name=vs[0],out='',l1=true;vs.slice(1).forEach(function(v,j){if(!v||/^[-—–－✕×]$/.test(v))return;var L=(lab[j+1]||'').replace(/[，。\s]+$/,'');if(!L||vs.length<=2){out+=(out?'；':(name?name+'，':''))+v;return}if(NOLAB.test(L)){out+=(out?'。':(name?name+'，':''))+v;return}var lb=/^(作用|功能)$/.test(L)?'主要'+L:L;if(l1&&!out){out=(name?name+'的':'')+lb+'是'+v;l1=false}else out+=(out?'，':'')+lb+'是'+v});return ((first?'我們用表格整理一下。':'')+(out||name)+'。').replace(/。，/g,'，').replace(/。{2,}/g,'。')}
+  function lisKey(el){var x=plain(el).replace(/\s/g,'');return el.tagName+'|'+x.slice(0,28)+'|'+x.length}window.__lisCollect2=function(){var L=window.LIS_SC;window.LIS_SC=null;var r=collect().map(function(s){return {sig:lisKey(s.el),tag:s.el.tagName,cls:String(s.el.className),sec:(s.el.closest('section')||{}).id||'',text:s.text,kind:s.kind}});window.LIS_SC=L;return r};
   function collect(){var out=[],main=document.querySelector('main'),h3n=0,pn=0;
     var all=[].slice.call(main.querySelectorAll(SEL)).filter(function(el){return !el.closest('nav.toc,.qhead,.sum ~ ul,#tm')&&!(el.closest('.q')&&!el.classList.contains('q'))&&!(el.tagName==='P'&&el.closest('li,td,.eg,.nut,.warn,.lead,.sum'))&&!(el.tagName==='LI'&&el.closest('.q'))});
     all=all.filter(function(el){return !(el.matches('.lead')&&el.querySelector('div'))});var set=new Set(all);
@@ -151,7 +152,7 @@ var Test=(function(){var box=document.createElement('div');box.id='tm';box.inner
       else if(el.matches('.path .step')){plain.br='。';t=sayNote(plain(el).replace(/^(\d\.\d)/,'第 $1 節，'));plain.br=''}
       else if(el.matches('.path .arr'))t='接著，'+sayNote(plain(el).replace(/^[\s↓]+/,''));
       else if(el.classList.contains('q'))kind='q';
-      if(kind==='q'||t.replace(/[，。\s]/g,'').length>1)out.push({el:el,kind:kind,text:t,sig:el.dataset.id||(tag+'|'+plain(el).replace(/\s/g,'').slice(0,24))})});
+      if(kind!=='q'&&window.LIS_SC){var _k=lisKey(el);if(LIS_SC[_k]!=null)t=LIS_SC[_k]}if(kind==='q'||t.replace(/[，。\s]/g,'').length>1)out.push({el:el,kind:kind,text:t,sig:el.dataset.id||(tag+'|'+plain(el).replace(/\s/g,'').slice(0,24))})});
     return out}
   function qIntro(d){var m=d.l.match(/^(\d+)-(\d)\s*(營養學)?\s*第\s*(\d+)\s*題/);return '我們來做國考題。'+(m?m[1]+' 年第'+NUM[+m[2]-1]+'次'+(m[3]?'營養學':'')+'，第 '+m[4]+' 題。':'')}
   function qText(d){var t=sayExam(d.q)+'。';if(d.fig)t+='附圖說明，'+sayNote(d.fig)+'。';d.o.forEach(function(o,i){t+='選項 '+'ABCD'[i]+'，'+sayExam(o)+'。'});return tidy(t)}
